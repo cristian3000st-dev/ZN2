@@ -3,80 +3,1059 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Team ZN2 - Estrategias de Carrera</title>
+    <title>10K SOLCA Cuenca 2026 | Estrategia ZN2 · RonClub (v1.0)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ron: {
+                            black: '#111111',
+                            charcoal: '#1f2937',
+                            gray: '#6b7280',
+                            light: '#f8fafc'
+                        },
+                        solca: {
+                            magenta: '#E11D74',
+                            cyan: '#0284C7',
+                            emerald: '#059669',
+                            amber: '#D97706',
+                            navy: '#0F172A'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        body { 
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
-            background-color: #f4f4f5; 
-            text-align: center; 
-            padding: 50px 20px; 
-            margin: 0;
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #111111;
+            -webkit-tap-highlight-color: transparent;
         }
-        .container { 
-            max-width: 500px; 
-            margin: 0 auto; 
-            background: white; 
-            padding: 40px 30px; 
-            border-radius: 16px; 
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05); 
+
+        /* Slider minimalista RonClub */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
         }
-        img.logo { 
-            max-width: 220px; 
-            margin-bottom: 25px; 
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 26px;
+            width: 26px;
+            border-radius: 50%;
+            background: #111111;
+            border: 3px solid #ffffff;
+            cursor: pointer;
+            margin-top: -10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+            transition: transform 0.15s ease;
         }
-        h1 { 
-            color: #111; 
-            font-size: 22px; 
-            margin-bottom: 35px; 
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+        input[type=range]::-webkit-slider-thumb:active {
+            transform: scale(1.1);
         }
-        a.btn { 
-            display: block; 
-            background: #002D62; /* Azul Chicago */
-            color: white; 
-            padding: 16px; 
-            margin: 15px 0; 
-            border-radius: 10px; 
-            text-decoration: none; 
-            font-weight: 600; 
-            font-size: 16px; 
-            transition: all 0.3s ease; 
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 7px;
+            cursor: pointer;
+            background: linear-gradient(90deg, #E11D74 0%, #0284C7 55%, #10B981 100%);
+            border-radius: 999px;
         }
-        a.btn:hover { 
-            background: #E31837; /* Rojo Chicago */
-            transform: translateY(-2px);
+        input[type=range]:focus {
+            outline: none;
         }
-        a.btn-alt { 
-            background: #111; /* Negro RonClub */
+
+        .km-node {
+            cursor: pointer;
+            transition: transform 0.15s ease, opacity 0.15s ease;
         }
-        a.btn-alt:hover { 
-            background: #444; 
+        .km-node:hover {
+            opacity: 0.85;
         }
-        .footer {
-            margin-top: 30px;
-            font-size: 12px;
-            color: #888;
+        .active-row {
+            background-color: #fdf2f8 !important;
+            border-left: 4px solid #E11D74;
+        }
+        .strategy-btn {
+            transition: all 0.18s ease;
+        }
+        .strategy-btn.selected {
+            background-color: #111111;
+            color: #ffffff;
+            border-color: #111111;
+            box-shadow: 0 8px 20px -6px rgba(17, 17, 17, 0.25);
+        }
+        .strategy-btn.selected .desc-text {
+            color: #d1d5db;
+        }
+        .strategy-btn.selected .badge-tag {
+            background-color: #E11D74;
+            color: #ffffff;
         }
     </style>
 </head>
-<body>
-    <div class="container">
-        <!-- Logo de RonClub que ya subiste -->
-        <img class="logo" src="Logo principal_negro@4x - copia.png" alt="RonClub Logo">
-        
-        <h1>Portal de Estrategias</h1>
-        
-        <!-- Botón a la estrategia de Chicago -->
-        <a href="gu_a_estrat_gica_marat_n_de_chicago.html" class="btn">🇺🇸 Maratón de Chicago - Kevin Chávez</a>
-        
-        <!-- Botón a tu estrategia anterior -->
-        <a href="ruta_de_los_puentes.html" class="btn btn-alt">🇪🇨 Ruta de los Puentes</a>
-        
-        <div class="footer">
-            Powered by RonClub & Team ZN2
+<body class="pb-14 antialiased">
+
+    <!-- ENCABEZADO MINIMALISTA RONCLUB (Línea gráfica original en negro sobre blanco) -->
+    <header class="bg-white border-b-2 border-ron-black sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <!-- Logotipo oficial RonClub en negro limpio -->
+                <div class="shrink-0">
+                    <img src="Logo principal_negro@4x - copia.png"
+                         alt="RonClub"
+                         class="h-8 sm:h-9 w-auto object-contain block"
+                         onerror="this.style.display='none'; document.getElementById('svg-ronclub-logo').style.display='block';">
+                    
+                    <!-- Trazado SVG exacto del logotipo RonClub (con isotipo rombo/triángulo) como respaldo -->
+                    <svg id="svg-ronclub-logo" class="hidden h-8 sm:h-9 w-auto" viewBox="0 0 360 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="RonClub">
+                        <text x="0" y="56" fill="#111111" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="800" font-size="60" letter-spacing="-2">R</text>
+                        <g transform="translate(47, 16)">
+                            <rect x="6" y="6" width="32" height="32" rx="8" transform="rotate(45 22 22)" stroke="#111111" stroke-width="7.5" fill="none"/>
+                            <polygon points="22,16 14,26 30,26" fill="#111111"/>
+                        </g>
+                        <text x="95" y="56" fill="#111111" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="800" font-size="60" letter-spacing="-2">nClub.</text>
+                    </svg>
+                </div>
+
+                <div class="h-7 w-px bg-slate-200 hidden sm:block"></div>
+
+                <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-widest text-ron-black block">
+                        ZN2 · Calculadora de Estrategia de Carrera
+                    </span>
+                    <h1 class="text-base sm:text-xl font-black tracking-tight text-ron-black">
+                        10K SOLCA CUENCA · <span class="text-solca-magenta">20.º ANIVERSARIO</span>
+                    </h1>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 text-xs font-semibold text-ron-black bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 self-start sm:self-auto">
+                <span class="w-2 h-2 rounded-full bg-solca-magenta"></span>
+                <span>Cuenca, Ecuador · 2,514 m – 2,573 m s.n.m.</span>
+            </div>
         </div>
-    </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 mt-6 space-y-6">
+
+        <!-- 1. PANEL DE CONTROL INTERACTIVO -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                
+                <!-- Control de Pace Meta -->
+                <div class="flex-1 space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-solca-magenta">Paso 1 · Ritmo Objetivo</span>
+                            <h2 class="text-lg font-extrabold text-ron-black">Pace Meta Promedio</h2>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button id="pace-minus" type="button" class="w-10 h-10 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 active:scale-95 text-xs font-bold text-ron-black transition">
+                                -5s
+                            </button>
+                            <div class="bg-ron-black text-white px-4 py-1.5 rounded-xl text-center min-w-[104px] border-b-4 border-solca-magenta">
+                                <span id="display-pace" class="text-2xl sm:text-3xl font-black font-mono tracking-tight">4:30</span>
+                                <span class="block text-[10px] uppercase tracking-wider text-slate-300 -mt-1">min/km</span>
+                            </div>
+                            <button id="pace-plus" type="button" class="w-10 h-10 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 active:scale-95 text-xs font-bold text-ron-black transition">
+                                +5s
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <input type="range" id="pace-slider" min="210" max="390" value="270" step="1">
+                        <div class="flex justify-between text-[11px] font-semibold text-slate-500 mt-1.5">
+                            <span class="text-solca-magenta">3:30 min/km (35:00)</span>
+                            <span class="text-solca-cyan">4:30 min/km (45:00)</span>
+                            <span class="text-solca-emerald">6:30 min/km (65:00)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Resultados en Vivo + Datos Oficiales con colores vivos -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 lg:w-[375px] shrink-0">
+                    <div class="bg-gradient-to-br from-solca-navy via-slate-900 to-slate-800 text-white rounded-xl p-3.5 border-l-4 border-solca-magenta shadow-xs">
+                        <span class="text-[10px] uppercase tracking-wider text-pink-300 font-bold block">Tiempo Final Est.</span>
+                        <span id="kpi-finish-time" class="text-2xl sm:text-3xl font-black font-mono tracking-tight text-white">45:00</span>
+                        <span id="kpi-speed" class="text-[11px] text-cyan-300 font-semibold block mt-0.5">13.3 km/h prom.</span>
+                    </div>
+
+                    <div class="bg-sky-50/80 rounded-xl p-3.5 border border-sky-200 border-l-4 border-l-solca-cyan">
+                        <span class="text-[10px] uppercase tracking-wider text-sky-800 font-bold block">Parciales 5K</span>
+                        <div class="mt-1 space-y-0.5">
+                            <div class="flex justify-between text-xs">
+                                <span class="text-slate-600 font-medium">0–5K:</span>
+                                <span id="kpi-first-5k" class="font-mono font-extrabold text-ron-black">22:55</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                                <span class="text-slate-600 font-medium">5–10K:</span>
+                                <span id="kpi-second-5k" class="font-mono font-extrabold text-solca-cyan">22:05</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-pink-50/70 rounded-xl p-3.5 border border-pink-200 border-l-4 border-l-solca-magenta">
+                        <span class="text-[10px] uppercase tracking-wider text-pink-800 font-bold block">Desnivel D+</span>
+                        <span class="text-xl sm:text-2xl font-black text-solca-magenta">119 m</span>
+                        <span class="text-[11px] text-slate-600 font-medium block mt-0.5">2,514m – 2,573m</span>
+                    </div>
+
+                    <div class="bg-emerald-50/70 rounded-xl p-3.5 border border-emerald-200 border-l-4 border-l-solca-emerald">
+                        <span class="text-[10px] uppercase tracking-wider text-emerald-800 font-bold block">Terreno Oficial</span>
+                        <span class="text-lg sm:text-xl font-black text-solca-emerald">75% / 25%</span>
+                        <span class="text-[11px] text-slate-600 font-medium block mt-0.5">Asfalto / Adoquín</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selector de Estrategia -->
+            <div class="mt-6 pt-6 border-t border-slate-100">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-solca-magenta block mb-3">
+                    Paso 2 · Estrategia de Ritmo (Adaptada a la Altimetría Oficial)
+                </span>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3" id="strategy-selector">
+                    
+                    <button type="button" data-strategy="progresiva" class="strategy-btn selected text-left p-4 rounded-xl border border-slate-300">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="font-bold text-sm sm:text-base">Progresiva</span>
+                            <span class="badge-tag text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-solca-magenta text-white">Recomendada</span>
+                        </div>
+                        <p class="desc-text text-xs text-slate-500 leading-relaxed">
+                            Conserva energía en las subidas de Av. Loja (Km 2–3.5) y La Condamine (Km 4.5–5.5), y acelera en la bajada de Todos Santos y cierre hacia Mall del Río (Km 6.5–10).
+                        </p>
+                    </button>
+
+                    <button type="button" data-strategy="constante" class="strategy-btn text-left p-4 rounded-xl border border-slate-200 bg-white hover:border-sky-400">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="font-bold text-sm sm:text-base">Pace Constante</span>
+                            <span class="badge-tag text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-100 text-sky-800">Uniforme</span>
+                        </div>
+                        <p class="desc-text text-xs text-slate-500 leading-relaxed">
+                            Mantiene ritmo parejo en los 10 km, exigiendo mayor esfuerzo en los ascensos hacia 2,573 m y La Condamine.
+                        </p>
+                    </button>
+
+                    <button type="button" data-strategy="agresiva" class="strategy-btn text-left p-4 rounded-xl border border-slate-200 bg-white hover:border-amber-400">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="font-bold text-sm sm:text-base">Agresiva</span>
+                            <span class="badge-tag text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-800">Salida Rápida</span>
+                        </div>
+                        <p class="desc-text text-xs text-slate-500 leading-relaxed">
+                            Salida rápida en los primeros kilómetros llanos (Felipe II y Primero de Mayo) para ganar margen y sostener el ritmo en la segunda mitad.
+                        </p>
+                    </button>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. PERFIL ALTIMÉTRICO Y RECORRIDO OFICIAL INTERACTIVOS -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- Perfil Altimétrico (7 columnas) -->
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col justify-between shadow-sm">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-extrabold text-ron-black">Perfil Altimétrico Oficial 10K</h2>
+                            <p class="text-xs text-slate-500">Escala proporcional (2,514 m – 2,573 m). Toca cada km para inspeccionar.</p>
+                        </div>
+                        <div class="flex items-center gap-3 text-[11px] font-semibold text-slate-700">
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-solca-cyan inline-block"></span> Asfalto (75%)</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> Adoquín (25%)</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-solca-magenta inline-block"></span> Km Activo</span>
+                        </div>
+                    </div>
+
+                    <!-- SVG Altimetría con degradado vibrante -->
+                    <div class="w-full bg-slate-50 rounded-xl p-3 border border-slate-200">
+                        <svg id="elevation-svg" class="w-full h-48 sm:h-56 select-none" viewBox="0 0 820 220" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="elevGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#0284C7" stop-opacity="0.34"/>
+                                    <stop offset="65%" stop-color="#E11D74" stop-opacity="0.12"/>
+                                    <stop offset="100%" stop-color="#0284C7" stop-opacity="0.02"/>
+                                </linearGradient>
+                                <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="#0284C7"/>
+                                    <stop offset="32%" stop-color="#E11D74"/>
+                                    <stop offset="60%" stop-color="#D97706"/>
+                                    <stop offset="100%" stop-color="#059669"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Líneas guía horizontales -->
+                            <line x1="48" y1="25" x2="800" y2="25" stroke="#e2e8f0" stroke-width="1"/>
+                            <text x="42" y="29" fill="#E11D74" font-size="10" font-weight="700" text-anchor="end" font-family="monospace">2573m</text>
+
+                            <line x1="48" y1="75" x2="800" y2="75" stroke="#e2e8f0" stroke-width="1"/>
+                            <text x="42" y="79" fill="#64748b" font-size="10" text-anchor="end" font-family="monospace">2550m</text>
+
+                            <line x1="48" y1="125" x2="800" y2="125" stroke="#e2e8f0" stroke-width="1"/>
+                            <text x="42" y="129" fill="#64748b" font-size="10" text-anchor="end" font-family="monospace">2530m</text>
+
+                            <line x1="48" y1="175" x2="800" y2="175" stroke="#cbd5e1" stroke-width="1"/>
+                            <text x="42" y="179" fill="#059669" font-size="10" font-weight="700" text-anchor="end" font-family="monospace">2514m</text>
+
+                            <!-- Zona de Adoquín Centro Histórico (Km 4.8 a 7.2 ~25%) -->
+                            <rect x="410" y="16" width="178" height="159" fill="#F59E0B" fill-opacity="0.14"/>
+                            <text x="499" y="28" fill="#B45309" font-size="9" font-weight="800" text-anchor="middle">ADOQUÍN (25%)</text>
+
+                            <!-- Área y línea del perfil -->
+                            <path id="elev-area-path" fill="url(#elevGrad)" d=""/>
+                            <path id="elev-line-path" fill="none" stroke="url(#lineGrad)" stroke-width="3.25" stroke-linecap="round" stroke-linejoin="round" d=""/>
+
+                            <!-- Nodos interactivos por Km -->
+                            <g id="elev-markers-group"></g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Detalle Objetivo del Kilómetro Seleccionado -->
+                <div class="mt-4 bg-slate-50 rounded-xl p-4 border border-slate-200 border-t-4 border-t-solca-magenta">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span id="insp-km-badge" class="bg-solca-magenta text-white font-extrabold text-xs px-2.5 py-1 rounded">KM 3</span>
+                            <h3 id="insp-title" class="font-bold text-sm sm:text-base text-ron-black">10 de Agosto y Av. Loja</h3>
+                        </div>
+                        <span id="insp-surface" class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-sky-100 text-sky-900">
+                            Asfalto · ~2,562 m
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2.5 text-center mb-3">
+                        <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                            <span class="text-[10px] text-slate-400 uppercase font-bold block">Ritmo Objetivo</span>
+                            <span id="insp-pace" class="text-base sm:text-lg font-black font-mono text-solca-magenta">4:36</span>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                            <span class="text-[10px] text-slate-400 uppercase font-bold block">Tiempo de Paso</span>
+                            <span id="insp-cum-time" class="text-base sm:text-lg font-black font-mono text-solca-cyan">13:48</span>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                            <span class="text-[10px] text-slate-400 uppercase font-bold block">Referencia Perfil</span>
+                            <span id="insp-elev" class="text-xs sm:text-sm font-bold text-slate-800 block mt-0.5">Ascenso hacia 2,573m</span>
+                        </div>
+                    </div>
+
+                    <p id="insp-note" class="text-xs text-slate-700 leading-relaxed">
+                        <strong>Referencia oficial:</strong> Cruce de Av. 10 de Agosto y Av. Loja (sector Arco Yanuncay). Poco después de este punto se alcanza la cota máxima del recorrido (2,573 m).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Mapa Esquemático Oficial del Circuito (5 columnas) -->
+            <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col justify-between shadow-sm">
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <h2 class="text-base sm:text-lg font-extrabold text-ron-black">Circuito Oficial Cuenca</h2>
+                        <span class="text-[11px] font-bold text-solca-magenta bg-pink-50 px-2 py-0.5 rounded">Mall del Río</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-3">Marcadores de Km 1 a 10 y los 5 puntos oficiales de Hidratación/Auxilios</p>
+
+                    <div class="bg-slate-900 rounded-xl p-3 border border-slate-800">
+                        <svg id="route-map-svg" class="w-full h-64 sm:h-72 select-none" viewBox="0 0 420 310">
+                            <!-- Referencias geográficas del mapa oficial -->
+                            <text x="38" y="148" fill="#94a3b8" font-size="8.5" font-weight="600">Arco Yanuncay</text>
+                            <text x="112" y="96" fill="#94a3b8" font-size="8.5" font-weight="600">Av. Loja</text>
+                            <text x="165" y="75" fill="#94a3b8" font-size="8.5" font-weight="600">Av. 12 de Abril</text>
+                            <text x="235" y="42" fill="#FBBF24" font-size="8.5" font-weight="700">Parque Calderón</text>
+                            <text x="295" y="92" fill="#94a3b8" font-size="8.5" font-weight="600">Todos Santos</text>
+                            <text x="245" y="185" fill="#94a3b8" font-size="8.5" font-weight="600">Fray V. Solano</text>
+                            <text x="188" y="242" fill="#94a3b8" font-size="8.5" font-weight="600">Tres Puentes</text>
+                            <text x="135" y="294" fill="#F472B6" font-size="9" font-weight="700" text-anchor="middle">Mall del Río (Salida/Meta)</text>
+
+                            <!-- Trazado Oficial Asfalto (Cian vibrante) -->
+                            <path d="M 135 270 L 122 252 L 138 205 L 155 182 L 95 162 L 58 142 L 105 118 L 165 100 L 215 84"
+                                  fill="none" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                            
+                            <!-- Trazado Adoquín (Ámbar vibrante) -->
+                            <path d="M 215 84 L 232 58 L 258 55 L 265 82 L 295 92 L 325 112"
+                                  fill="none" stroke="#FBBF24" stroke-width="4.5" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+
+                            <!-- Trazado Asfalto Regreso (Esmeralda vibrante) -->
+                            <path d="M 325 112 L 262 128 L 242 155 L 228 210 L 215 245 L 175 258 L 135 270"
+                                  fill="none" stroke="#34D399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+                            <!-- Capas dinámicas -->
+                            <g id="map-hydration-group"></g>
+                            <g id="map-km-group"></g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- 5 Puntos Oficiales de Hidratación y Primeros Auxilios -->
+                <div class="mt-4 bg-sky-50/70 rounded-xl p-3.5 border border-sky-200">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-900">
+                            5 Puntos Oficiales · Hidratación y Primeros Auxilios
+                        </span>
+                    </div>
+                    <ul class="space-y-1.5 text-[11px] text-slate-700">
+                        <li class="flex justify-between items-center">
+                            <span><strong class="text-solca-cyan">Punto 1</strong> (~Km 2.2): Primero de Mayo · Quinta Lucrecia</span>
+                            <span id="hyd-t1" class="font-mono font-bold text-ron-black bg-white px-1.5 py-0.5 rounded border border-sky-200">09:58</span>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <span><strong class="text-solca-cyan">Punto 2</strong> (~Km 4.0): Av. Loja y Remigio Crespo</span>
+                            <span id="hyd-t2" class="font-mono font-bold text-ron-black bg-white px-1.5 py-0.5 rounded border border-sky-200">18:00</span>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <span><strong class="text-solca-cyan">Punto 3</strong> (~Km 6.0): Luis Cordero y Calle Larga</span>
+                            <span id="hyd-t3" class="font-mono font-bold text-ron-black bg-white px-1.5 py-0.5 rounded border border-sky-200">27:00</span>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <span><strong class="text-solca-cyan">Punto 4</strong> (~Km 8.0): Fray Vicente Solano · La Salle</span>
+                            <span id="hyd-t4" class="font-mono font-bold text-ron-black bg-white px-1.5 py-0.5 rounded border border-sky-200">36:00</span>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <span><strong class="text-solca-magenta">Punto 5</strong> (Km 10.0): Mall del Río · Meta</span>
+                            <span id="hyd-t5" class="font-mono font-bold text-solca-magenta bg-white px-1.5 py-0.5 rounded border border-pink-200">45:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. TABLA DE PARCIALES KILÓMETRO A KILÓMETRO -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 overflow-hidden shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-solca-cyan">Paso 3 · Hoja de Ruta Detallada</span>
+                    <h2 class="text-base sm:text-lg font-extrabold text-ron-black">Parciales Oficiales Kilómetro a Kilómetro</h2>
+                </div>
+                <span class="text-xs text-slate-500">Toca cualquier fila para ver su ubicación en el recorrido</span>
+            </div>
+
+            <div class="overflow-x-auto -mx-5 sm:mx-0">
+                <table class="w-full text-left border-collapse min-w-[700px]">
+                    <thead>
+                        <tr class="bg-ron-black text-white text-[11px] uppercase tracking-wider">
+                            <th class="py-3 px-4 rounded-tl-lg">Km</th>
+                            <th class="py-3 px-3">Ubicación Oficial</th>
+                            <th class="py-3 px-3">Altimetría / Terreno</th>
+                            <th class="py-3 px-3 text-center">Ritmo Obj.</th>
+                            <th class="py-3 px-3 text-center">Acumulado</th>
+                            <th class="py-3 px-4 rounded-tr-lg">Hidratación / Auxilios</th>
+                        </tr>
+                    </thead>
+                    <tbody id="splits-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                        <!-- Generado por JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 4. RECOMENDACIÓN DINÁMICA DE NUTRICIÓN / GEL Y CAFEÍNA -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-solca-emerald">Paso 4 · Suplementación &amp; Líquidos</span>
+                    <h2 class="text-base sm:text-lg font-extrabold text-ron-black">Pauta Recomendada de Gel y Cafeína</h2>
+                </div>
+                <span id="nutrition-zone-badge" class="bg-pink-50 text-solca-magenta border border-pink-200 text-xs font-extrabold px-3 py-1.5 rounded-lg self-start sm:self-auto">
+                    Tiempo proyectado: 45:00
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+                <!-- Resumen Principal -->
+                <div class="md:col-span-5 bg-gradient-to-br from-ron-black to-slate-800 text-white rounded-xl p-5 space-y-3 border-t-4 border-solca-magenta">
+                    <h3 id="nut-headline" class="font-bold text-base text-white">1 Gel Pre-Carrera · Hidratación Oficial en Ruta</h3>
+                    <p id="nut-rationale" class="text-xs text-slate-300 leading-relaxed">
+                        Para un tiempo proyectado entre 45 y 55 minutos, se recomienda 1 gel energético (con o sin cafeína según tolerancia) 15–20 min antes de la salida en Mall del Río, acompañado de sorbos de agua en los puntos oficiales.
+                    </p>
+                    <div class="border-t border-slate-700 pt-3 text-xs space-y-1.5">
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Protocolo Gel:</span>
+                            <span id="nut-gel-summary" class="font-bold text-pink-300">15–20 min pre-salida</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Cafeína:</span>
+                            <span id="nut-caffeine" class="font-bold text-cyan-300">Según tolerancia previa</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pasos prácticos de ejecución -->
+                <div class="md:col-span-7 space-y-2.5" id="nutrition-steps">
+                    <!-- Generado por JS -->
+                </div>
+            </div>
+
+            <!-- Nota objetiva obligatoria de tolerancia previa -->
+            <div class="mt-4 bg-amber-50/70 border border-amber-200 rounded-xl px-4 py-3 flex items-start gap-2.5 text-xs text-slate-700">
+                <span class="font-black text-amber-800 uppercase tracking-wider shrink-0 mt-0.5">Nota:</span>
+                <p class="leading-relaxed">
+                    <strong>No pruebes nada nuevo el día de carrera.</strong> Toma tu desayuno habitual tal como lo has practicado 2 horas antes de la salida. Y lo más importante: <strong>¡disfruta con el mejor team, cada km es una historia!</strong>
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="max-w-5xl mx-auto px-4 sm:px-6 mt-8 text-center text-xs text-slate-400">
+        <p class="font-bold text-ron-black">RonClub · Team ZN2</p>
+        <p class="text-slate-600 font-medium mt-0.5">by coach Cristian Patiño</p>
+        <p class="mt-1">Basado exclusivamente en la planimetría y altimetría oficial de 10K SOLCA Cuenca (20.º Aniversario · 2026).</p>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // 1. DATOS OBJETIVOS DEL RECORRIDO OFICIAL 10K SOLCA CUENCA 2026
+        // =========================================================================
+        const officialElevationCurve = [
+            { km: 0.0,  alt: 2534 },
+            { km: 0.35, alt: 2528 },
+            { km: 0.75, alt: 2528 },
+            { km: 1.0,  alt: 2526 },
+            { km: 1.5,  alt: 2534 },
+            { km: 1.75, alt: 2541 },
+            { km: 2.0,  alt: 2539 },
+            { km: 2.25, alt: 2553 },
+            { km: 2.75, alt: 2555 },
+            { km: 3.0,  alt: 2562 },
+            { km: 3.2,  alt: 2573 }, // Pico máximo oficial: 2,573 m (Av. Loja)
+            { km: 3.75, alt: 2550 },
+            { km: 4.0,  alt: 2549 },
+            { km: 4.5,  alt: 2536 },
+            { km: 4.75, alt: 2535 },
+            { km: 5.0,  alt: 2544 }, // Subida de La Condamine
+            { km: 5.4,  alt: 2555 }, // Repunte La Condamine
+            { km: 6.0,  alt: 2544 }, // Parque Calderón
+            { km: 6.5,  alt: 2530 },
+            { km: 6.75, alt: 2522 },
+            { km: 7.0,  alt: 2518 }, // Bajada fuerte Todos Santos
+            { km: 7.5,  alt: 2522 },
+            { km: 7.75, alt: 2520 },
+            { km: 8.0,  alt: 2524 }, // Fray Vicente Solano
+            { km: 8.5,  alt: 2526 },
+            { km: 9.0,  alt: 2532 }, // Tres Puentes
+            { km: 9.5,  alt: 2530 },
+            { km: 9.75, alt: 2536 },
+            { km: 10.0, alt: 2541 }  // Mall del Río · Meta
+        ];
+
+        const kmData = [
+            {
+                km: 1,
+                location: "Felipe II e Isabela Católica",
+                alt: 2526,
+                elevDesc: "2,534m → 2,526m",
+                surface: "Asfalto",
+                isCobble: false,
+                hydration: "—",
+                mapX: 138, mapY: 205,
+                wProgresiva: +5,
+                wConstante: 0,
+                wAgresiva: -6,
+                note: "Salida desde Mall del Río por Av. Felipe II hasta Isabela Católica. Bajada leve inicial sobre asfalto."
+            },
+            {
+                km: 2,
+                location: "Primero de Mayo",
+                alt: 2539,
+                elevDesc: "2,526m → 2,539m",
+                surface: "Asfalto",
+                isCobble: false,
+                hydration: "Punto 1 (~Km 2.2): Primero de Mayo · Quinta Lucrecia",
+                mapX: 95, mapY: 162,
+                wProgresiva: +6,
+                wConstante: 0,
+                wAgresiva: -4,
+                note: "Avance por Av. Primero de Mayo (dos cuadras después del puente de Av. Pichincha). Aprox. en el Km 2.2 se ubica el Punto 1 de Hidratación y Primeros Auxilios."
+            },
+            {
+                km: 3,
+                location: "10 de Agosto y Av. Loja",
+                alt: 2562,
+                elevDesc: "Ascenso a 2,573m",
+                surface: "Asfalto",
+                isCobble: false,
+                hydration: "—",
+                mapX: 58, mapY: 142,
+                wProgresiva: +8,
+                wConstante: 0,
+                wAgresiva: +4,
+                note: "Sector Arco Yanuncay / 10 de Agosto y Av. Loja. Alrededor del Km 3.2 se alcanza el pico máximo del recorrido (2,573 m)."
+            },
+            {
+                km: 4,
+                location: "Av. Loja y Remigio Crespo",
+                alt: 2549,
+                elevDesc: "2,573m → 2,549m",
+                surface: "Asfalto",
+                isCobble: false,
+                hydration: "Punto 2 (~Km 4.0): Av. Loja y Remigio Crespo",
+                mapX: 165, mapY: 100,
+                wProgresiva: -1,
+                wConstante: 0,
+                wAgresiva: +1,
+                note: "Descenso desde el punto alto de Av. Loja hasta Remigio Crespo, donde se ubica el Punto 2 de Hidratación y Primeros Auxilios."
+            },
+            {
+                km: 5,
+                location: "Subida de La Condamine",
+                alt: 2544,
+                elevDesc: "Repecho 2,535m → 2,555m",
+                surface: "Adoquín",
+                isCobble: true,
+                hydration: "—",
+                mapX: 232, mapY: 58,
+                wProgresiva: +5,
+                wConstante: 0,
+                wAgresiva: +5,
+                note: "Tras bajar hacia Av. 12 de Abril (~2,535m), inicia la Subida de La Condamine hacia el tramo de adoquín del Centro Histórico."
+            },
+            {
+                km: 6,
+                location: "Luis Cordero · Parque Calderón",
+                alt: 2544,
+                elevDesc: "2,555m → 2,544m",
+                surface: "Adoquín",
+                isCobble: true,
+                hydration: "Punto 3 (~Km 6.0): Luis Cordero y Calle Larga",
+                mapX: 265, mapY: 82,
+                wProgresiva: 0,
+                wConstante: 0,
+                wAgresiva: +2,
+                note: "Paso por Luis Cordero y Parque Calderón sobre adoquín. En Luis Cordero y Calle Larga se encuentra el Punto 3 de Hidratación y Primeros Auxilios."
+            },
+            {
+                km: 7,
+                location: "Bajada de Todos Santos",
+                alt: 2518,
+                elevDesc: "Descenso a 2,518m",
+                surface: "Asfalto",
+                isCobble: false,
+                hydration: "—",
+                mapX: 325, mapY: 112,
+                wProgresiva: -7,
+                wConstante: 0,
+                wAgresiva: -3,
+                note: "Bajada fuerte de Todos Santos desde ~2,544m hasta la cota mínima de 2,518m, conectando nuevamente con el asfalto."
+            },
+            {
+                km: 8,
+                location: "Florencia Astudillo · Fray Vicente Solano",
+                alt: 2524,
+                elevDesc: "Falso llano ~2,524m",
+                surface: "Asfalto",
+                isCobble: false,
+                hydration: "Punto 4 (~Km 8.0): Fray Vicente Solano · La Salle",
+                mapX: 242, mapY: 155,
+                wProgresiva: -6,
+                wConstante: 0,
+                wAgresiva: -1,
+                note: "Falso llano sobre asfalto por Florencia Astudillo y Av. Fray Vicente Solano. En el sector La Salle está el Punto 4 de Hidratación y Auxilios."
+            },
+            {
+                km: 9,
+                location: "Tres Puentes",
+                alt: 2532,
+                elevDesc: "2,524m → 2,532m",
+                surface: "Asfalto",
+                isCobble: false,
+                hydration: "—",
+                mapX: 215, mapY: 245,
+                wProgresiva: -5,
+                wConstante: 0,
+                wAgresiva: +1,
+                note: "Paso por Tres Puentes sobre asfalto en falso llano preparando el ingreso a José Ortega y Gasset."
+            },
+            {
+                km: 10,
+                location: "Mall del Río · Meta",
+                alt: 2541,
+                elevDesc: "2,532m → 2,541m",
+                surface: "Asfalto",
+                isCobble: false,
+                hydration: "Punto 5 (Km 10.0): Mall del Río · Meta",
+                mapX: 135, mapY: 270,
+                wProgresiva: -5,
+                wConstante: 0,
+                wAgresiva: +1,
+                note: "Leve ascenso final por José Ortega y Gasset hasta cruzar la Meta en Mall del Río (Punto 5 de Hidratación y Primeros Auxilios)."
+            }
+        ];
+
+        const officialHydrationPoints = [
+            { num: 1, kmRef: 2.2, kmClick: 2, label: "Punto 1: Primero de Mayo · Quinta Lucrecia", x: 105, y: 150 },
+            { num: 2, kmRef: 4.0, kmClick: 4, label: "Punto 2: Av. Loja y Remigio Crespo", x: 162, y: 86 },
+            { num: 3, kmRef: 6.0, kmClick: 6, label: "Punto 3: Luis Cordero y Calle Larga", x: 278, y: 76 },
+            { num: 4, kmRef: 8.0, kmClick: 8, label: "Punto 4: Fray Vicente Solano · La Salle", x: 226, y: 155 },
+            { num: 5, kmRef: 10.0, kmClick: 10, label: "Punto 5: Mall del Río · Meta", x: 120, y: 276 }
+        ];
+
+        // =========================================================================
+        // 2. ESTADO Y SELECTORES
+        // =========================================================================
+        let state = {
+            targetPaceSec: 270, // 4:30 min/km por defecto
+            strategy: 'progresiva',
+            selectedKm: 3
+        };
+
+        const paceSlider = document.getElementById('pace-slider');
+        const displayPace = document.getElementById('display-pace');
+        const kpiFinishTime = document.getElementById('kpi-finish-time');
+        const kpiSpeed = document.getElementById('kpi-speed');
+        const paceMinusBtn = document.getElementById('pace-minus');
+        const pacePlusBtn = document.getElementById('pace-plus');
+        const strategyButtons = document.querySelectorAll('.strategy-btn');
+        const splitsTableBody = document.getElementById('splits-table-body');
+
+        // =========================================================================
+        // 3. FUNCIONES DE CÁLCULO
+        // =========================================================================
+        function formatPace(sec) {
+            const rounded = Math.round(sec);
+            const m = Math.floor(rounded / 60);
+            const s = rounded % 60;
+            return `${m}:${s.toString().padStart(2, '0')}`;
+        }
+
+        function formatClock(totalSec) {
+            const rounded = Math.round(totalSec);
+            const h = Math.floor(rounded / 3600);
+            const m = Math.floor((rounded % 3600) / 60);
+            const s = rounded % 60;
+            if (h > 0) {
+                return `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+            }
+            return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }
+
+        function computeSplits() {
+            const base = state.targetPaceSec;
+            const rawPaces = kmData.map(item => {
+                if (state.strategy === 'progresiva') return base + item.wProgresiva;
+                if (state.strategy === 'agresiva') return base + item.wAgresiva;
+                return base;
+            });
+
+            // Garantizar que el promedio exacto coincida con el pace meta elegido
+            const currentSum = rawPaces.reduce((a, b) => a + b, 0);
+            const targetSum = base * 10;
+            const diffPerKm = (targetSum - currentSum) / 10;
+
+            let cumulative = 0;
+            return kmData.map((item, idx) => {
+                const kmPace = rawPaces[idx] + diffPerKm;
+                cumulative += kmPace;
+                return {
+                    ...item,
+                    kmPace,
+                    cumulativeTime: cumulative
+                };
+            });
+        }
+
+        function interpolateTimeAtKm(splits, exactKm) {
+            if (exactKm <= 0) return 0;
+            if (exactKm >= 10) return splits[9].cumulativeTime;
+            const floorIdx = Math.floor(exactKm);
+            const frac = exactKm - floorIdx;
+            const prevTime = floorIdx === 0 ? 0 : splits[floorIdx - 1].cumulativeTime;
+            return prevTime + frac * splits[floorIdx].kmPace;
+        }
+
+        // =========================================================================
+        // 4. RENDERIZADO DE GRÁFICOS SVG (ALTIMETRÍA Y MAPA OFICIAL)
+        // =========================================================================
+        function mapAltToY(alt) {
+            // 2514m -> y = 175 | 2573m -> y = 25
+            const minAlt = 2514;
+            const maxAlt = 2573;
+            return 175 - ((alt - minAlt) / (maxAlt - minAlt)) * 150;
+        }
+
+        function mapKmToX(km) {
+            // 0 km -> x = 48 | 10 km -> x = 795
+            return 48 + (km / 10) * 747;
+        }
+
+        function renderElevationChart(splits) {
+            let lineD = '';
+            officialElevationCurve.forEach((pt, i) => {
+                const x = mapKmToX(pt.km);
+                const y = mapAltToY(pt.alt);
+                lineD += (i === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
+            });
+
+            const areaD = `${lineD} L ${mapKmToX(10)} 175 L ${mapKmToX(0)} 175 Z`;
+            document.getElementById('elev-line-path').setAttribute('d', lineD);
+            document.getElementById('elev-area-path').setAttribute('d', areaD);
+
+            const markersGroup = document.getElementById('elev-markers-group');
+            let html = '';
+
+            // Marcador Salida (Km 0)
+            html += `
+                <circle cx="${mapKmToX(0)}" cy="${mapAltToY(2534)}" r="4.5" fill="#0284C7"/>
+                <text x="${mapKmToX(0)}" y="196" fill="#0284C7" font-size="10" text-anchor="middle" font-weight="700">0K</text>
+            `;
+
+            // Marcadores Km 1 a 10
+            splits.forEach(s => {
+                const cx = mapKmToX(s.km);
+                const cy = mapAltToY(s.alt);
+                const isSelected = s.km === state.selectedKm;
+                const radius = isSelected ? 8 : 5.2;
+                const fill = isSelected ? '#E11D74' : (s.isCobble ? '#F59E0B' : '#0284C7');
+                const stroke = isSelected ? '#111111' : '#ffffff';
+
+                html += `
+                    <g class="km-node" data-km="${s.km}">
+                        ${isSelected ? `<line x1="${cx}" y1="20" x2="${cx}" y2="175" stroke="#E11D74" stroke-width="1.5" stroke-dasharray="3 3"/>` : ''}
+                        <circle cx="${cx}" cy="${cy}" r="${radius}" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/>
+                        <text x="${cx}" y="196" fill="${isSelected ? '#E11D74' : '#475569'}" font-size="10.5" font-weight="${isSelected ? '800' : '600'}" text-anchor="middle">${s.km}K</text>
+                    </g>
+                `;
+            });
+
+            markersGroup.innerHTML = html;
+            markersGroup.querySelectorAll('.km-node').forEach(node => {
+                node.addEventListener('click', () => {
+                    state.selectedKm = parseInt(node.dataset.km, 10);
+                    updateAll();
+                });
+            });
+        }
+
+        function renderRouteMap(splits) {
+            const hydGroup = document.getElementById('map-hydration-group');
+            let hydHtml = '';
+
+            officialHydrationPoints.forEach(pt => {
+                hydHtml += `
+                    <g class="km-node" data-km="${pt.kmClick}">
+                        <circle cx="${pt.x}" cy="${pt.y}" r="8.5" fill="#0284C7" stroke="#ffffff" stroke-width="1.8"/>
+                        <text x="${pt.x}" y="${pt.y + 3}" fill="#ffffff" font-size="8" font-weight="800" text-anchor="middle">H${pt.num}</text>
+                    </g>
+                `;
+            });
+            hydGroup.innerHTML = hydHtml;
+
+            const kmGroup = document.getElementById('map-km-group');
+            let kmHtml = '';
+
+            splits.forEach(s => {
+                const isSelected = s.km === state.selectedKm;
+                const r = isSelected ? 11.5 : 8.5;
+                const bg = isSelected ? '#E11D74' : '#ffffff';
+                const fg = isSelected ? '#ffffff' : '#0F172A';
+                const stroke = isSelected ? '#ffffff' : '#0F172A';
+
+                kmHtml += `
+                    <g class="km-node" data-km="${s.km}">
+                        <circle cx="${s.mapX}" cy="${s.mapY}" r="${r}" fill="${bg}" stroke="${stroke}" stroke-width="2"/>
+                        <text x="${s.mapX}" y="${s.mapY + 3.2}" fill="${fg}" font-size="8.5" font-weight="800" text-anchor="middle">${s.km}</text>
+                    </g>
+                `;
+            });
+            kmGroup.innerHTML = kmHtml;
+
+            document.querySelectorAll('#route-map-svg .km-node').forEach(node => {
+                node.addEventListener('click', () => {
+                    state.selectedKm = parseInt(node.dataset.km, 10);
+                    updateAll();
+                });
+            });
+        }
+
+        // =========================================================================
+        // 5. ACTUALIZACIÓN DE INSPECTOR, TABLA Y NUTRICIÓN
+        // =========================================================================
+        function updateInspector(splits) {
+            const item = splits.find(s => s.km === state.selectedKm) || splits[2];
+            document.getElementById('insp-km-badge').textContent = `KM ${item.km}`;
+            document.getElementById('insp-title').textContent = item.location;
+            const surfEl = document.getElementById('insp-surface');
+            surfEl.textContent = `${item.surface} · ~${item.alt.toLocaleString('es-EC')} m`;
+            surfEl.className = item.isCobble
+                ? 'text-[11px] font-bold px-2.5 py-0.5 rounded bg-amber-100 text-amber-900'
+                : 'text-[11px] font-bold px-2.5 py-0.5 rounded bg-sky-100 text-sky-900';
+            document.getElementById('insp-pace').textContent = formatPace(item.kmPace);
+            document.getElementById('insp-cum-time').textContent = formatClock(item.cumulativeTime);
+            document.getElementById('insp-elev').textContent = item.elevDesc;
+            document.getElementById('insp-note').innerHTML = `<strong>Referencia oficial:</strong> ${item.note}`;
+        }
+
+        function renderSplitsTable(splits) {
+            let rows = '';
+            splits.forEach(s => {
+                const isSelected = s.km === state.selectedKm;
+                const surfaceBadge = s.isCobble
+                    ? `<span class="inline-block bg-amber-100 text-amber-900 text-[10px] font-bold px-2 py-0.5 rounded">Adoquín</span>`
+                    : `<span class="inline-block bg-sky-100 text-sky-900 text-[10px] font-semibold px-2 py-0.5 rounded">Asfalto</span>`;
+
+                rows += `
+                    <tr data-km="${s.km}" class="cursor-pointer hover:bg-slate-50 transition ${isSelected ? 'active-row' : ''}">
+                        <td class="py-3 px-4 font-extrabold ${isSelected ? 'text-solca-magenta' : 'text-ron-black'}">Km ${s.km}</td>
+                        <td class="py-3 px-3 font-semibold text-slate-800">${s.location}</td>
+                        <td class="py-3 px-3">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs text-slate-600 font-mono">${s.elevDesc}</span>
+                                ${surfaceBadge}
+                            </div>
+                        </td>
+                        <td class="py-3 px-3 text-center font-mono font-extrabold text-solca-magenta">${formatPace(s.kmPace)}</td>
+                        <td class="py-3 px-3 text-center font-mono font-semibold text-solca-cyan">${formatClock(s.cumulativeTime)}</td>
+                        <td class="py-3 px-4 text-xs ${s.hydration !== '—' ? 'font-bold text-emerald-700' : 'text-slate-400'}">${s.hydration}</td>
+                    </tr>
+                `;
+            });
+            splitsTableBody.innerHTML = rows;
+
+            splitsTableBody.querySelectorAll('tr').forEach(tr => {
+                tr.addEventListener('click', () => {
+                    state.selectedKm = parseInt(tr.dataset.km, 10);
+                    updateAll();
+                });
+            });
+        }
+
+        function updateNutritionRecommendation(splits) {
+            const totalSec = splits[9].cumulativeTime;
+            const totalMin = totalSec / 60;
+            const timeFormatted = formatClock(totalSec);
+
+            document.getElementById('nutrition-zone-badge').textContent = `Tiempo proyectado: ${timeFormatted}`;
+
+            const tP1 = formatClock(interpolateTimeAtKm(splits, 2.2));
+            const tP2 = formatClock(interpolateTimeAtKm(splits, 4.0));
+            const tP3 = formatClock(interpolateTimeAtKm(splits, 6.0));
+            const tP4 = formatClock(interpolateTimeAtKm(splits, 8.0));
+
+            let headline = '';
+            let rationale = '';
+            let gelSummary = '';
+            let caffeineText = '';
+            let steps = [];
+
+            if (totalMin < 45) {
+                headline = 'Sin gel durante carrera · Enfoque Pre-Salida';
+                rationale = `Con un tiempo estimado de ${timeFormatted} (menor a 45 minutos), las reservas previas de glucógeno cubren toda la prueba. No es necesario consumir geles en ruta; basta hidratación ligera según sensación.`;
+                gelSummary = 'Opcional 15–20 min antes de salir';
+                caffeineText = 'Pre-salida (30–45 min antes, si ya la toleras)';
+                steps = [
+                    { tag: 'Pre-Carrera (-30 min)', title: 'Activación previa en Mall del Río', desc: 'Si acostumbras cafeína, tómala 30–45 min antes de la largada. Evita ingerir geles encima de la salida para no generar pesadez.' },
+                    { tag: `Punto 2 · Km 4.0 (${tP2})`, title: 'Av. Loja y Remigio Crespo', desc: 'Enjuague bucal o sorbo pequeño de agua tras coronar el punto más alto (2,573 m) sin perder ritmo.' },
+                    { tag: `Punto 3 · Km 6.0 (${tP3})`, title: 'Luis Cordero y Calle Larga', desc: 'Sorbo corto de agua antes de iniciar la bajada rápida de Todos Santos.' }
+                ];
+            } else if (totalMin <= 55) {
+                headline = '1 Gel Pre-Carrera · Hidratación Oficial en Ruta';
+                rationale = `Para un tiempo estimado de ${timeFormatted} (rango 45–55 min), se recomienda 1 gel energético 15–20 minutos antes de la salida en Mall del Río, acompañado de hidratación en los puntos oficiales del recorrido.`;
+                gelSummary = '1 Gel (15–20 min pre-salida)';
+                caffeineText = 'Opcional en el gel pre-salida';
+                steps = [
+                    { tag: 'Pre-Carrera (-15 min)', title: '1 Gel Energético en Mall del Río', desc: 'Ingiere 1 gel (normal o con cafeína si lo has probado) 15–20 minutos antes de partir junto con 150–200 ml de agua.' },
+                    { tag: `Punto 2 · Km 4.0 (${tP2})`, title: 'Av. Loja y Remigio Crespo', desc: 'Toma 1–2 sorbos de agua tras superar el ascenso de Av. Loja (2,573 m).' },
+                    { tag: `Punto 4 · Km 8.0 (${tP4})`, title: 'Fray Vicente Solano · La Salle', desc: 'Sorbo rápido de hidratación para sostener el ritmo en Tres Puentes hacia la meta.' }
+                ];
+            } else {
+                headline = '1 Gel Pre-Carrera + 1 Gel en Ruta (Km 5–6)';
+                rationale = `Con un tiempo estimado de ${timeFormatted} (superior a 55 minutos), conviene reforzar la energía a mitad de carrera: 1 gel previo a la salida y 1 gel en ruta justo antes del Punto 3 de hidratación.`;
+                gelSummary = '1 Pre-salida + 1 en Km 5.5';
+                caffeineText = 'Ideal en el gel del Km 5.5 para el cierre';
+                steps = [
+                    { tag: 'Pre-Carrera (-15 min)', title: '1 Gel Normal antes de largar', desc: 'Toma 1 gel sin cafeína 15–20 minutos antes de la salida en Mall del Río con agua.' },
+                    { tag: `Punto 1 · Km 2.2 (${tP1})`, title: 'Primero de Mayo · Quinta Lucrecia', desc: 'Hidratación temprana con 2 sorbos de agua antes de iniciar la subida por Av. Loja.' },
+                    { tag: `Punto 3 · Km 6.0 (${tP3})`, title: '2.º Gel (con Cafeína) + Agua en Calle Larga', desc: 'Toma tu segundo gel alrededor del Km 5.5 (Parque Calderón) y pásalo con agua en el Punto 3 (Luis Cordero y Calle Larga).' }
+                ];
+            }
+
+            document.getElementById('nut-headline').textContent = headline;
+            document.getElementById('nut-rationale').textContent = rationale;
+            document.getElementById('nut-gel-summary').textContent = gelSummary;
+            document.getElementById('nut-caffeine').textContent = caffeineText;
+
+            const stepsContainer = document.getElementById('nutrition-steps');
+            stepsContainer.innerHTML = steps.map(st => `
+                <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-solca-emerald rounded-xl p-3.5">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-900 bg-emerald-100 px-2 py-0.5 rounded">${st.tag}</span>
+                    </div>
+                    <h4 class="font-bold text-xs sm:text-sm text-ron-black">${st.title}</h4>
+                    <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">${st.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        function updateAll() {
+            const splits = computeSplits();
+            const totalSec = splits[9].cumulativeTime;
+            const first5k = splits[4].cumulativeTime;
+            const second5k = totalSec - first5k;
+            const speedKmh = (10 / (totalSec / 3600)).toFixed(1);
+
+            displayPace.textContent = formatPace(state.targetPaceSec);
+            kpiFinishTime.textContent = formatClock(totalSec);
+            kpiSpeed.textContent = `${speedKmh} km/h prom.`;
+            document.getElementById('kpi-first-5k').textContent = formatClock(first5k);
+            document.getElementById('kpi-second-5k').textContent = formatClock(second5k);
+
+            // Actualizar tiempos de paso en los 5 puntos oficiales de hidratación
+            officialHydrationPoints.forEach(pt => {
+                const el = document.getElementById(`hyd-t${pt.num}`);
+                if (el) el.textContent = formatClock(interpolateTimeAtKm(splits, pt.kmRef));
+            });
+
+            renderElevationChart(splits);
+            renderRouteMap(splits);
+            updateInspector(splits);
+            renderSplitsTable(splits);
+            updateNutritionRecommendation(splits);
+        }
+
+        // =========================================================================
+        // 6. EVENTOS DE INTERACCIÓN
+        // =========================================================================
+        paceSlider.addEventListener('input', (e) => {
+            state.targetPaceSec = parseInt(e.target.value, 10);
+            updateAll();
+        });
+
+        paceMinusBtn.addEventListener('click', () => {
+            state.targetPaceSec = Math.max(210, state.targetPaceSec - 5);
+            paceSlider.value = state.targetPaceSec;
+            updateAll();
+        });
+
+        pacePlusBtn.addEventListener('click', () => {
+            state.targetPaceSec = Math.min(390, state.targetPaceSec + 5);
+            paceSlider.value = state.targetPaceSec;
+            updateAll();
+        });
+
+        strategyButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                strategyButtons.forEach(b => {
+                    b.classList.remove('selected');
+                    b.classList.add('bg-white', 'border-slate-200');
+                });
+                btn.classList.add('selected');
+                btn.classList.remove('bg-white', 'border-slate-200');
+                state.strategy = btn.dataset.strategy;
+                updateAll();
+            });
+        });
+
+        // Inicializar aplicación
+        updateAll();
+    </script>
 </body>
 </html>
