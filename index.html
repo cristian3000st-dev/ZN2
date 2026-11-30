@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10K SOLCA Cuenca 2026 · Estrategia ZN2 · RonClub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ron: {
+              black: '#111111',
+              charcoal: '#1f2937',
+              gray: '#6b7280',
+              border: '#e5e7eb',
+              soft: '#f9fafb'
+            },
+            solca: {
+              magenta: '#e11d74',
+              cyan: '#0284c7',
+              amber: '#d97706',
+              emerald: '#059669',
+              indigo: '#4338ca'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
+    body { font-family: 'Inter', system-ui, sans-serif; background-color: #ffffff; color: #111111; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    input[type="range"].ron-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].ron-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #111111;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 1px #111111, 0 2px 6px rgba(0,0,0,0.18);
+      cursor: pointer;
+    }
+    input[type="range"].ron-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #111111;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 1px #111111, 0 2px 6px rgba(0,0,0,0.18);
+      cursor: pointer;
+    }
+    input[type="range"].route-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].route-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #e11d74;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+      cursor: pointer;
+    }
+    input[type="range"].route-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #e11d74;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-white text-ron-black antialiased selection:bg-black selection:text-white">
+
+  <!-- ENCABEZADO PRINCIPAL (LÍNEA GRÁFICA RONCLUB) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-ron-border">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="#" class="flex items-center shrink-0" aria-label="RonClub">
+          <img
+            src="Logo principal_negro@4x - copia.png"
+            alt="RonClub"
+            class="h-7 w-auto object-contain"
+            onerror="this.classList.add('hidden'); document.getElementById('ron-svg-fallback').classList.remove('hidden');"
+          />
+          <svg id="ron-svg-fallback" class="hidden h-7 w-auto" viewBox="0 0 520 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="0" y="92" fill="#111111" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="96" letter-spacing="-3">R</text>
+            <path d="M138 22C112 22 92 42 92 68C92 94 112 114 138 114C164 114 184 94 184 68C184 42 164 22 138 22Z" stroke="#111111" stroke-width="14"/>
+            <polygon points="138,50 121,76 155,76" fill="#111111"/>
+            <text x="190" y="92" fill="#111111" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="96" letter-spacing="-3">nClub.</text>
+          </svg>
+        </a>
+        <span class="h-5 w-px bg-ron-border hidden sm:inline-block"></span>
+        <span class="text-xs font-semibold tracking-widest uppercase text-ron-gray hidden sm:inline-block truncate">
+          Team ZN2 · Calculadora de Estrategia
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded border border-ron-border text-ron-charcoal bg-ron-soft">
+          10K SOLCA · 2026
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+    <!-- TÍTULO Y DATOS OBJETIVOS DEL RECORRIDO -->
+    <section class="border-b border-ron-border pb-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-ron-gray mb-1">
+            Cuenca, Ecuador · ZN2 Solca 10k 2026 (GPX)
+          </p>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ron-black">
+            Estrategia de Carrera · 10K SOLCA Cuenca
+          </h1>
+        </div>
+        <p class="text-xs text-ron-gray font-mono">
+          Salida y Meta: Mall del Río · Superficie: 75% asfalto / 25% adoquín
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+        <div class="border border-ron-border rounded-xl p-3.5 bg-ron-soft/60">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-ron-gray">Distancia</div>
+          <div class="text-xl font-extrabold text-solca-indigo tabular-nums mt-0.5">10.0 km</div>
+        </div>
+        <div class="border border-ron-border rounded-xl p-3.5 bg-ron-soft/60">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-ron-gray">Desnivel D+</div>
+          <div class="text-xl font-extrabold text-solca-magenta tabular-nums mt-0.5">119 m</div>
+          <div class="text-[11px] text-ron-gray font-mono mt-0.5">Cotas: 2,514 m – 2,573 m</div>
+        </div>
+        <div class="border border-ron-border rounded-xl p-3.5 bg-ron-soft/60">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-ron-gray">Terreno</div>
+          <div class="text-sm font-bold text-solca-cyan tabular-nums mt-1">75% Asfalto · 25% Adoquín</div>
+          <div class="text-[11px] text-ron-gray mt-0.5">Centro Histórico</div>
+        </div>
+        <div class="border border-ron-border rounded-xl p-3.5 bg-ron-soft/60">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-ron-gray">Hidratación / Auxilios</div>
+          <div class="text-xl font-extrabold text-solca-emerald tabular-nums mt-0.5">5 puntos</div>
+          <div class="text-[11px] text-ron-gray mt-0.5">Oficiales en ruta y meta</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAMPOS PRINCIPALES: PACE META + ESTRATEGIA -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Pace Meta -->
+      <div class="lg:col-span-6 border border-ron-border rounded-2xl p-5 sm:p-6 bg-white">
+        <div class="flex items-center justify-between mb-2">
+          <label for="pace-slider" class="text-xs font-bold uppercase tracking-wider text-ron-black">
+            1. Pace Meta (min/km)
+          </label>
+          <span class="text-xs font-mono text-ron-gray">Rango: 3:30 – 6:30</span>
+        </div>
+
+        <div class="flex items-baseline justify-between my-3">
+          <div>
+            <span id="pace-display" class="text-4xl font-black text-solca-indigo tabular-nums">4:30</span>
+            <span class="text-sm font-semibold text-ron-gray ml-1">/km</span>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] uppercase tracking-wider text-ron-gray font-semibold">Tiempo Estimado</div>
+            <div id="total-time-display" class="text-2xl font-extrabold text-solca-magenta tabular-nums">00:45:00</div>
+          </div>
+        </div>
+
+        <input id="pace-slider" type="range" min="210" max="390" step="5" value="270" class="ron-slider mt-2" />
+        <div class="flex justify-between text-[11px] font-mono text-ron-gray mt-2">
+          <span>3:30 /km</span>
+          <span>5:00 /km</span>
+          <span>6:30 /km</span>
+        </div>
+      </div>
+
+      <!-- Estrategia -->
+      <div class="lg:col-span-6 border border-ron-border rounded-2xl p-5 sm:p-6 bg-white flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-ron-black">
+              2. Estrategia de Carrera
+            </span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-solca-emerald border border-emerald-200">
+              Progresiva recomendada
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="strategy-buttons">
+            <button
+              type="button"
+              data-strategy="progressive"
+              class="strategy-btn text-left p-3 rounded-xl border transition cursor-pointer"
+            >
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wide">Progresiva</span>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-solca-emerald text-white">TOP</span>
+              </div>
+              <p class="text-[11px] text-ron-gray mt-1 leading-snug">
+                Inicio controlado, adapta pendientes y cierra fuerte.
+              </p>
+            </button>
+
+            <button
+              type="button"
+              data-strategy="constant"
+              class="strategy-btn text-left p-3 rounded-xl border transition cursor-pointer"
+            >
+              <div class="text-xs font-extrabold uppercase tracking-wide">Constante</div>
+              <p class="text-[11px] text-ron-gray mt-1 leading-snug">
+                Ritmo base estable con leve compensación por cota.
+              </p>
+            </button>
+
+            <button
+              type="button"
+              data-strategy="aggressive"
+              class="strategy-btn text-left p-3 rounded-xl border transition cursor-pointer"
+            >
+              <div class="text-xs font-extrabold uppercase tracking-wide">Agresiva</div>
+              <p class="text-[11px] text-ron-gray mt-1 leading-snug">
+                Salida viva y ataque en bajadas/tramos favorables.
+              </p>
+            </button>
+          </div>
+        </div>
+
+        <p id="strategy-summary" class="text-xs text-ron-charcoal bg-ron-soft border border-ron-border rounded-lg p-3 mt-4"></p>
+      </div>
+    </section>
+
+    <!-- RECOMENDACIÓN DE GEL / CAFEÍNA SEGÚN PACE -->
+    <section class="border border-ron-border rounded-2xl p-5 sm:p-6 bg-white">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-base font-extrabold uppercase tracking-wide text-ron-black">
+            Pauta Sugerida de Gel y Cafeína
+          </h2>
+          <p class="text-xs text-ron-gray">
+            Calculada según tu duración estimada en 10K y los puntos oficiales del recorrido.
+          </p>
+        </div>
+        <span id="fuel-duration-badge" class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-amber-50 text-solca-amber border border-amber-200 self-start sm:self-auto">
+          Duración: 45m 00s
+        </span>
+      </div>
+
+      <div id="fuel-cards" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- ALTIMETRÍA CONTINUA Y MAPA DEL RECORRIDO GPX -->
+    <section class="border border-ron-border rounded-2xl p-5 sm:p-6 bg-white space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-extrabold uppercase tracking-wide text-ron-black">
+            Altimetría Continua y Mapa del Recorrido (GPX)
+          </h2>
+          <p class="text-xs text-ron-gray">
+            Desliza el cursor, toca el gráfico o mueve el control continuo para recorrer toda la ruta de 0.00 km a 10.00 km.
+          </p>
+        </div>
+
+        <div id="live-point-readout" class="flex flex-wrap items-center gap-2 text-xs font-mono bg-ron-soft border border-ron-border rounded-xl px-3.5 py-2 tabular-nums">
+          <span class="font-bold text-solca-magenta" id="pt-km">KM 5.00</span>
+          <span class="text-ron-gray">|</span>
+          <span class="font-bold text-solca-cyan" id="pt-ele">2,551 m</span>
+          <span class="text-ron-gray">|</span>
+          <span class="font-bold text-solca-indigo" id="pt-pace">4:30 /km</span>
+          <span class="text-ron-gray">|</span>
+          <span class="font-bold text-ron-black" id="pt-time">00:22:30</span>
+        </div>
+      </div>
+
+      <!-- Control continuo de distancia -->
+      <div class="bg-ron-soft border border-ron-border rounded-xl p-3.5">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span class="font-bold text-ron-black">Recorrer track continuo (0.00 – 10.00 km)</span>
+          <span id="pt-sector-label" class="font-semibold text-solca-cyan">Subida de La Condamine</span>
+        </div>
+        <input id="track-scrub-slider" type="range" min="0" max="1000" step="5" value="500" class="route-slider" />
+        <div class="flex justify-between text-[10px] font-mono text-ron-gray mt-1">
+          <span>0.00 km · Mall del Río</span>
+          <span>2.50 km</span>
+          <span>5.00 km</span>
+          <span>7.50 km</span>
+          <span>10.00 km · Meta</span>
+        </div>
+      </div>
+
+      <!-- Dos gráficos sincronizados: Altimetría Continua + Mapa GPX -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <!-- Gráfico de Altimetría Continua -->
+        <div class="lg:col-span-7 border border-ron-border rounded-xl p-4 bg-white flex flex-col justify-between">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-ron-gray mb-2">
+            <span>PERFIL ALTIMÉTRICO (m s. n. m.)</span>
+            <span class="text-solca-cyan font-mono">Toca o arrastra en el gráfico</span>
+          </div>
+          <div class="relative w-full h-56 select-none">
+            <svg id="elevation-svg" viewBox="0 0 700 220" class="w-full h-full overflow-visible cursor-crosshair">
+              <defs>
+                <linearGradient id="eleAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0284c7" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#0284c7" stop-opacity="0.02" />
+                </linearGradient>
+              </defs>
+              <g id="ele-grid"></g>
+              <path id="ele-area" fill="url(#eleAreaGrad)"></path>
+              <path id="ele-line" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linejoin="round"></path>
+              <line id="ele-cursor-line" x1="350" y1="12" x2="350" y2="192" stroke="#e11d74" stroke-width="1.5" stroke-dasharray="4 3"></line>
+              <circle id="ele-cursor-dot" cx="350" cy="100" r="6" fill="#e11d74" stroke="#ffffff" stroke-width="2"></circle>
+            </svg>
+          </div>
+          <div class="flex justify-between text-[11px] font-mono text-ron-gray mt-2 pt-2 border-t border-ron-border/60">
+            <span>0 km</span>
+            <span>2 km</span>
+            <span>4 km</span>
+            <span>6 km</span>
+            <span>8 km</span>
+            <span>10 km</span>
+          </div>
+        </div>
+
+        <!-- Mapa del Circuito GPX -->
+        <div class="lg:col-span-5 border border-ron-border rounded-xl p-4 bg-white flex flex-col justify-between">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-ron-gray mb-2">
+            <span>TRAZADO DEL CIRCUITO (LAT / LON)</span>
+            <span class="text-solca-magenta font-mono">ZN2 Solca 10k</span>
+          </div>
+          <div class="relative w-full h-56 flex items-center justify-center bg-ron-soft/50 rounded-lg border border-ron-border/70 p-2 select-none">
+            <svg id="map-svg" viewBox="0 0 360 220" class="w-full h-full cursor-pointer">
+              <polyline id="map-route-base" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              <polyline id="map-route-done" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              <g id="map-checkpoints"></g>
+              <circle id="map-runner-dot" cx="180" cy="110" r="7" fill="#e11d74" stroke="#ffffff" stroke-width="2.5"></circle>
+            </svg>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-ron-gray mt-2 pt-2 border-t border-ron-border/60">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-solca-emerald inline-block"></span> Salida / Meta
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-solca-magenta inline-block"></span> Posición actual
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Puntos oficiales de hidratación y primeros auxilios -->
+      <div class="pt-2">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-ron-black mb-2.5">
+          5 Puntos Oficiales de Hidratación y Primeros Auxilios
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <div class="border border-ron-border rounded-xl p-3 bg-emerald-50/40">
+            <div class="text-[11px] font-mono font-bold text-solca-emerald">PUNTO 1 · ~KM 2</div>
+            <div class="text-xs font-bold text-ron-black mt-0.5">Primero de Mayo · Quinta Lucrecia</div>
+          </div>
+          <div class="border border-ron-border rounded-xl p-3 bg-emerald-50/40">
+            <div class="text-[11px] font-mono font-bold text-solca-emerald">PUNTO 2 · ~KM 4</div>
+            <div class="text-xs font-bold text-ron-black mt-0.5">Av. Loja y Remigio Crespo</div>
+          </div>
+          <div class="border border-ron-border rounded-xl p-3 bg-emerald-50/40">
+            <div class="text-[11px] font-mono font-bold text-solca-emerald">PUNTO 3 · ~KM 6</div>
+            <div class="text-xs font-bold text-ron-black mt-0.5">Luis Cordero y Calle Larga</div>
+          </div>
+          <div class="border border-ron-border rounded-xl p-3 bg-emerald-50/40">
+            <div class="text-[11px] font-mono font-bold text-solca-emerald">PUNTO 4 · ~KM 8</div>
+            <div class="text-xs font-bold text-ron-black mt-0.5">Fray Vicente Solano · La Salle</div>
+          </div>
+          <div class="border border-ron-border rounded-xl p-3 bg-emerald-50/40">
+            <div class="text-[11px] font-mono font-bold text-solca-emerald">PUNTO 5 · KM 10</div>
+            <div class="text-xs font-bold text-ron-black mt-0.5">Mall del Río (Meta)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABLA DE PARCIALES KILÓMETRO A KILÓMETRO -->
+    <section class="border border-ron-border rounded-2xl overflow-hidden bg-white">
+      <div class="px-5 py-4 border-b border-ron-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-extrabold uppercase tracking-wide text-ron-black">
+            Parciales por Kilómetro · Recorrido Oficial
+          </h2>
+          <p class="text-xs text-ron-gray">
+            Toca una fila para ubicar ese kilómetro en el perfil altimétrico y en el mapa.
+          </p>
+        </div>
+        <span class="text-xs font-mono text-ron-gray">10 tramos · 1 km</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-ron-border bg-ron-soft text-[11px] font-bold uppercase tracking-wider text-ron-gray">
+              <th class="py-3 px-4">Km</th>
+              <th class="py-3 px-4">Referencia del Recorrido</th>
+              <th class="py-3 px-4">Elevación (GPX)</th>
+              <th class="py-3 px-4">Pace Tramo</th>
+              <th class="py-3 px-4">Tiempo Acum.</th>
+            </tr>
+          </thead>
+          <tbody id="splits-tbody" class="divide-y divide-ron-border text-sm tabular-nums"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- NOTA FINAL -->
+    <section class="border border-ron-black rounded-2xl p-5 sm:p-6 bg-ron-soft">
+      <div class="text-xs font-extrabold uppercase tracking-widest text-ron-black mb-1.5">
+        Nota Final del Coach
+      </div>
+      <p class="text-sm sm:text-base font-medium text-ron-charcoal leading-relaxed">
+        No probar nada nuevo. Desayuno como lo practicado 2 horas antes de la salida. Disfrutar con el mejor team, cada km es una historia.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="border-t border-ron-border py-8 mt-10 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <div>
+        <div class="text-sm font-extrabold tracking-wide text-ron-black">RonClub · Team ZN2</div>
+        <div class="text-xs font-medium text-ron-gray mt-0.5">by coach Cristian Patiño</div>
+      </div>
+      <div class="text-xs font-mono text-ron-gray">
+        10K SOLCA Cuenca 2026 · Datos objetivos del circuito y track GPX
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Track GPX real: [lat, lon, ele] extraído de COURSE_528697676.gpx ("ZN2 Solca 10k 2026")
+    const GPX_RAW = [
+      [-2.9176865983754396,-79.01568436995149,2537.86],[-2.9178357124328613,-79.0157961845398,2537.58],
+      [-2.9180502891540527,-79.01592493057251,2537.18],[-2.918093204498291,-79.01594638824463,2536.87],
+      [-2.9183292388916016,-79.0160322189331,2536.41],[-2.9185857251286507,-79.01621393859386,2536.35],
+      [-2.918844223022461,-79.01639699935913,2536.38],[-2.919037342071533,-79.01663303375244,2536.19],
+      [-2.9190802574157715,-79.01674032211304,2535.99],[-2.9190802574157715,-79.0168046951294,2535.78],
+      [-2.919015884399414,-79.01691198348999,2535.65],[-2.918994426727295,-79.01693344116211,2535.56],
+      [-2.9186939354985952,-79.01697635650635,2535.3],[-2.918565273284912,-79.01701927185059,2535.11],
+      [-2.9185009002685547,-79.01701927185059,2535.01],[-2.9183408059179783,-79.01706193573773,2535.0],
+      [-2.9181790351867676,-79.01710510253906,2535.07],[-2.9180848225951195,-79.01711449027061,2535.32],
+      [-2.917964458465576,-79.01712656021118,2535.69],[-2.917793719097972,-79.01711583137512,2536.23],
+      [-2.91762113571167,-79.01710510253906,2536.85],[-2.9173756297677755,-79.01705170981586,2537.32],
+      [-2.917127525433898,-79.01699781417847,2537.61],[-2.91685008443892,-79.01692665182054,2537.67],
+      [-2.916572643443942,-79.01685548946261,2537.55],[-2.916290760040283,-79.01678323745728,2537.57],
+      [-2.916226387023926,-79.01676177978516,2537.64],[-2.916034273803234,-79.01671903207898,2537.81],
+      [-2.9158401489257812,-79.01667594909668,2538.01],[-2.9156480357050896,-79.0166332013905,2538.18],
+      [-2.915453827008605,-79.0165901184082,2538.27],[-2.91536808013916,-79.0165901184082,2538.29],
+      [-2.915140427649021,-79.01653320528567,2538.25],[-2.914912775158882,-79.01647629216313,2538.21],
+      [-2.9146814346313477,-79.01641845703125,2538.2],[-2.9144146386533976,-79.01635441929102,2538.02],
+      [-2.9141449090093374,-79.01628971099854,2537.66],[-2.914040721952915,-79.01626733131707,2537.24],
+      [-2.914040219038725,-79.016267163679,2536.85],[-2.9138461779803038,-79.0162256732583,2536.29],
+      [-2.913544178009033,-79.01616096496582,2535.73],[-2.9133373964577913,-79.01600413955748,2535.23],
+      [-2.913130698725581,-79.01584731414914,2534.77],[-2.912921905517578,-79.0156888961792,2534.27],
+      [-2.9127789940685034,-79.01548890396953,2533.85],[-2.9126361664384604,-79.01528891175985,2533.43],
+      [-2.9124927520751953,-79.01508808135986,2532.95],[-2.9123384412378073,-79.01487375609577,2532.45],
+      [-2.9121841304004192,-79.0146595146507,2531.97],[-2.912029903382063,-79.01444527320564,2531.5],
+      [-2.911875592544675,-79.01423094794154,2531.1],[-2.9117202758789062,-79.0140151977539,2530.8],
+      [-2.9116772767156363,-79.01395082473755,2530.66],[-2.9116344451904297,-79.01395082473755,2530.64],
+      [-2.911634361371398,-79.01395082473755,2530.73],[-2.911527156829834,-79.01395082473755,2530.94],
+      [-2.911292379721999,-79.01399348862469,2531.3],[-2.911055088043213,-79.01403665542603,2531.78],
+      [-2.9108619689941406,-79.01418685913086,2532.37],[-2.910733222961426,-79.01437997817993,2533.16],
+      [-2.910690223798156,-79.01457318104804,2534.04],[-2.910647392272949,-79.01476621627808,2534.89],
+      [-2.910658121109009,-79.01494869031012,2535.68],[-2.9106688499450684,-79.0151309967041,2536.42],
+      [-2.9106258507817984,-79.01536711491644,2537.19],[-2.91058293543756,-79.01560306549072,2538.05],
+      [-2.910583019256592,-79.01560306549072,2538.89],[-2.910540020093322,-79.01581772603095,2539.81],
+      [-2.9104971885681152,-79.0160322189331,2540.71],[-2.9103899002075195,-79.01626825332642,2541.57],
+      [-2.9102132096886635,-79.01646623387933,2542.45],[-2.9100365191698074,-79.01666429825127,2543.41],
+      [-2.909859912469983,-79.01686236262321,2544.19],[-2.909681797027588,-79.01706218719482,2544.79],
+      [-2.9095959663391113,-79.01719093322754,2545.24],[-2.9095422383397818,-79.01738405227661,2545.54],
+      [-2.9094886779785156,-79.01757717132568,2545.67],[-2.9094886779785156,-79.0178562887013,2545.61],
+      [-2.9094886779785156,-79.01813507080078,2545.44],[-2.9095208644866943,-79.01837127283216,2545.23],
+      [-2.909553050994873,-79.0186071395874,2545.05],[-2.909531593322754,-79.01877880096436,2544.92],
+      [-2.909424304962158,-79.01899337768555,2545.03],[-2.909402847290039,-79.0190577507019,2545.11],
+      [-2.9092955589294434,-79.01925070211291,2545.36],[-2.9091882705688477,-79.01944398880005,2545.66],
+      [-2.9090296011418104,-79.01971405372024,2545.94],[-2.908870931714773,-79.01998420245945,2546.37],
+      [-2.908712262287736,-79.02025435119867,2546.82],[-2.9086376633495092,-79.02038116939366,2547.25],
+      [-2.9086375795304775,-79.02038116939366,2547.62],[-2.9085535928606987,-79.02052449993789,2548.01],
+      [-2.9083943367004395,-79.02079582214355,2548.19],[-2.908244216814637,-79.02105306275189,2548.49],
+      [-2.9080939292907715,-79.02131080627441,2549.26],[-2.907986640930176,-79.0215359441936,2549.99],
+      [-2.90787935256958,-79.02176116593182,2550.41],[-2.907772148028016,-79.02198638767004,2550.94],
+      [-2.9076647758483887,-79.02221202850342,2551.59],[-2.9076003190129995,-79.02250715531409,2552.0],
+      [-2.907535945996642,-79.02280236594379,2552.3],[-2.907471489161253,-79.02309757657349,2552.79],
+      [-2.907407283782959,-79.02339220046997,2553.27],[-2.9074501991271973,-79.02339220046997,2553.6],
+      [-2.907536029815674,-79.02339220046997,2553.9],[-2.9074715729802847,-79.02366586960852,2554.34],
+      [-2.9074071161448956,-79.0239396225661,2554.69],[-2.90734282694757,-79.02421329170465,2555.18],
+      [-2.9072784539312124,-79.02448654174805,2555.66],[-2.9072248097509146,-79.02467966079712,2556.12],
+      [-2.9071712493896484,-79.02487277984619,2556.51],[-2.907106876373291,-79.02487277984619,2557.12],
+      [-2.9070639610290527,-79.02487277984619,2557.78],[-2.9069137573242188,-79.02495861053467,2558.64],
+      [-2.906785011291504,-79.02513027191162,2559.53],[-2.9066991806030273,-79.02528030797839,2560.43],
+      [-2.906613349914551,-79.02543067932129,2561.36],[-2.906527519226074,-79.02570962905884,2562.4],
+      [-2.906510168686509,-79.02579545974731,2563.28],[-2.906510252505541,-79.02579545974731,2564.11],
+      [-2.9064737912267447,-79.02597793377936,2564.98],[-2.9064202308654785,-79.02624607086182,2565.7],
+      [-2.9063987731933594,-79.02637481689453,2566.44],[-2.9062700271606445,-79.02637481689453,2567.2],
+      [-2.9060769081115723,-79.02639627456665,2567.93],[-2.9058408737182617,-79.02637481689453,2568.64],
+      [-2.905712127685547,-79.02631044387817,2569.14],[-2.9056262969970703,-79.02628898620605,2569.59],
+      [-2.90543376468122,-79.02613920159638,2569.92],[-2.905240058898926,-79.02598857879639,2570.1],
+      [-2.905111564323306,-79.02586008422077,2570.16],[-2.904982566833496,-79.02573108673096,2570.23],
+      [-2.9048538208007812,-79.02549505233765,2570.21],[-2.9048108216375113,-79.02538776397705,2570.04],
+      [-2.9047249909490347,-79.02517318725586,2569.82],[-2.904682159423828,-79.02504444122314,2569.35],
+      [-2.9046606179326773,-79.02495861053467,2568.79],[-2.9046177864074707,-79.02487277984619,2568.17],
+      [-2.9045247472822666,-79.02460807934403,2567.47],[-2.9044317081570625,-79.02434337884188,2566.66],
+      [-2.90433875285089,-79.02407884597778,2565.78],[-2.9042743798345327,-79.02388572692871,2564.92],
+      [-2.9042744636535645,-79.02388572692871,2564.03],[-2.9041757248342037,-79.02362387627363,2563.12],
+      [-2.904076986014843,-79.02336210943758,2562.12],[-2.903978331014514,-79.02310034260154,2561.02],
+      [-2.9038795921951532,-79.02283857576549,2559.91],[-2.903780937194824,-79.02257680892944,2558.79],
+      [-2.9036736488342285,-79.02231931686401,2557.68],[-2.903571641072631,-79.02204028330743,2556.61],
+      [-2.903469717130065,-79.02176133356988,2555.39],[-2.903367793187499,-79.02148238383234,2554.33],
+      [-2.903265953063965,-79.02120351791382,2553.52],[-2.903175763785839,-79.02096748352051,2552.72],
+      [-2.903085658326745,-79.0207314491272,2551.83],[-2.902995552867651,-79.02049541473389,2550.88],
+      [-2.902905447408557,-79.02025938034058,2550.04],[-2.902815341949463,-79.02002334594727,2549.44],
+      [-2.902711071074009,-79.01973819360137,2548.97],[-2.9026068840175867,-79.0194531250745,2548.54],
+      [-2.9025026131421328,-79.01916797272861,2548.15],[-2.9023984260857105,-79.01888290420175,2547.77],
+      [-2.9022941552102566,-79.01859783567488,2547.37],[-2.9021899681538343,-79.01831268332899,2547.04],
+      [-2.902175383642316,-79.01827295310795,2546.72],[-2.902175383642316,-79.01827286928892,2546.4],
+      [-2.902085781097412,-79.01802778244019,2546.1],[-2.9019999504089355,-79.017813205719,2545.73],
+      [-2.901914119720459,-79.0175986289978,2545.32],[-2.9018712043762207,-79.01746988296509,2544.94],
+      [-2.901769196614623,-79.01720157824457,2544.54],[-2.901667272672057,-79.01693335734308,2544.0],
+      [-2.9015653487294912,-79.01666513644159,2543.38],[-2.9014634247869253,-79.01639699935913,2543.0],
+      [-2.9013918433338404,-79.0161894634366,2542.75],[-2.901320345699787,-79.01598201133311,2542.4],
+      [-2.901259157806635,-79.01580481790006,2541.92],[-2.901259157806635,-79.01580473408103,2541.6],
+      [-2.901248848065734,-79.01577472686768,2541.27],[-2.9011630173772573,-79.01553869247437,2540.85],
+      [-2.901120102033019,-79.01545286178589,2540.55],[-2.9010558128356934,-79.01525974273682,2540.35],
+      [-2.900969982147217,-79.01505589485168,2540.18],[-2.9008841514587402,-79.01485204696655,2539.99],
+      [-2.9007839877158403,-79.01456588879228,2539.79],[-2.9006838239729404,-79.014279730618,2539.55],
+      [-2.9005837440490723,-79.01399374008179,2539.34],[-2.900540828704834,-79.01384353637695,2539.09],
+      [-2.9004549980163574,-79.013671875,2538.8],[-2.9003905411809683,-79.01348940096796,2538.51],
+      [-2.900326168164611,-79.01330709457397,2538.2],[-2.900261878967285,-79.01313543319702,2537.89],
+      [-2.900231536477804,-79.01305823586881,2537.59],[-2.9001831728965044,-79.01293510571122,2536.96],
+      [-2.9001044668257236,-79.01273486204445,2536.67],[-2.9000258445739746,-79.01253461837769,2536.3],
+      [-2.8999328054487705,-79.01227704249322,2535.88],[-2.8998397663235664,-79.0120195504278,2535.5],
+      [-2.8998244274407625,-79.01197722181678,2535.15],[-2.8998244274407625,-79.01197713799775,2534.82],
+      [-2.899746811017394,-79.0117621421814,2534.46],[-2.8997039794921875,-79.01161193847656,2534.12],
+      [-2.89959660731256,-79.01141881942749,2533.8],[-2.899596691131592,-79.01141881942749,2533.62],
+      [-2.8994180727750063,-79.01117599569261,2533.48],[-2.8992395382374525,-79.01093317195773,2533.5],
+      [-2.8990601655095816,-79.01068925857544,2533.47],[-2.8990602493286133,-79.01068925857544,2533.58],
+      [-2.8989744186401367,-79.0106463432312,2533.75],[-2.89888858795166,-79.01060342788696,2534.05],
+      [-2.8986963909119368,-79.01052866131067,2534.4],[-2.8985023498535156,-79.01045322418213,2534.94],
+      [-2.8984808921813965,-79.01045322418213,2535.53],[-2.8984808921813965,-79.01032447814941,2536.3],
+      [-2.898588180541992,-79.01003119535744,2537.25],[-2.898695468902588,-79.00973791256547,2538.31],
+      [-2.8988027572631836,-79.00944471359253,2539.1],[-2.8988885041326284,-79.00933742523193,2539.86],
+      [-2.8990384563803673,-79.00914455763996,2540.8],[-2.899188408628106,-79.00895177386701,2541.84],
+      [-2.899338360875845,-79.00875899009407,2542.91],[-2.899489402770996,-79.00856494903564,2543.73],
+      [-2.899467945098877,-79.00847911834717,2544.7],[-2.899296283721924,-79.00837182998657,2545.72],
+      [-2.8989974688738585,-79.00831307284534,2546.51],[-2.898698737844825,-79.00825439952314,2547.27],
+      [-2.898400006815791,-79.00819572620094,2548.26],[-2.8980945702642202,-79.00813579559326,2548.99],
+      [-2.898094654083252,-79.00813579559326,2549.52],[-2.8980302810668945,-79.00811433792114,2549.93],
+      [-2.898030197247863,-79.00811433792114,2550.29],[-2.897729789838195,-79.00804996490479,2550.45],
+      [-2.8975484054535627,-79.00801794603467,2550.66],[-2.8973650094121695,-79.00798559188843,2550.81],
+      [-2.897365093231201,-79.00798559188843,2550.91],[-2.897194270044565,-79.00795357301831,2550.97],
+      [-2.897021686658263,-79.00792121887207,2550.98],[-2.897021770477295,-79.00792121887207,2550.98],
+      [-2.8970807790756226,-79.00767428800464,2550.92],[-2.89713978767395,-79.00742744095623,2550.92],
+      [-2.897198796272278,-79.0071805100888,2550.76],[-2.8972577210515738,-79.00693416595459,2550.8],
+      [-2.8972578048706055,-79.00693416595459,2550.85],[-2.897316813468933,-79.00670332834125,2551.02],
+      [-2.8973758220672607,-79.00647257454693,2551.32],[-2.8973988723009825,-79.00638196617365,2551.47],
+      [-2.897398956120014,-79.00638188235462,2551.57],[-2.8974348306655884,-79.00624182075262,2551.73],
+      [-2.8974937554448843,-79.00601148605347,2551.76],[-2.8975152131170034,-79.00594711303711,2551.81],
+      [-2.897515296936035,-79.00594711303711,2551.89],[-2.8975581284612417,-79.00578609667718,2551.84],
+      [-2.89760104380548,-79.00562524795532,2551.85],[-2.8976654168218374,-79.0054105874151,2551.89],
+      [-2.8977298736572266,-79.00519592687488,2551.94],[-2.897794246673584,-79.00498151779175,2552.03],
+      [-2.8978156205266714,-79.00489568710327,2552.06],[-2.897815704345703,-79.00489568710327,2552.03],
+      [-2.8978800773620605,-79.0046594850719,2552.01],[-2.897944450378418,-79.00442336685956,2551.83],
+      [-2.8980088233947754,-79.00418758392334,2551.57],[-2.898030197247863,-79.00412321090698,2551.31],
+      [-2.8982541617006063,-79.00416587479413,2551.32],[-2.8984808083623648,-79.00420904159546,2551.15],
+      [-2.898523723706603,-79.00420904159546,2550.77],[-2.898779707029462,-79.0042517054826,2550.23],
+      [-2.898810300976038,-79.0042567346245,2549.71],[-2.8988103847950697,-79.0042567346245,2549.16],
+      [-2.8990387078374624,-79.00429487228394,2548.36],[-2.8992946911603212,-79.00433753617108,2547.58],
+      [-2.899553691968322,-79.00438070297241,2546.89],[-2.899788385257125,-79.00443401187658,2546.12],
+      [-2.900025760754943,-79.00448799133301,2545.25],[-2.900240421295166,-79.00450944900513,2544.38],
+      [-2.9002403374761343,-79.00450944900513,2543.57],[-2.900496404618025,-79.00456627830863,2542.66],
+      [-2.9007524717599154,-79.00462319143116,2541.75],[-2.901012897491455,-79.00468111038208,2540.81],
+      [-2.9010128136724234,-79.00468111038208,2540.0],[-2.901215488091111,-79.00471304543316,2539.12],
+      [-2.9014205932617188,-79.00474548339844,2538.27],[-2.9015169851481915,-79.00456317700446,2537.46],
+      [-2.9016136284917593,-79.00438070297241,2536.76],[-2.9017278738319874,-79.0041948761791,2536.12],
+      [-2.901842202991247,-79.00400913320482,2535.49],[-2.9019569512456656,-79.00382280349731,2534.81],
+      [-2.9019570350646973,-79.00382280349731,2534.29],[-2.902080249041319,-79.00360294617712,2533.71],
+      [-2.9021399281919003,-79.00349649600685,2533.24],[-2.9021399281919003,-79.00349641218781,2532.8],
+      [-2.9022035468369722,-79.00338317267597,2532.33],[-2.902326760813594,-79.00316339917481,2531.89],
+      [-2.902450477704406,-79.00294303894043,2531.35],[-2.9025576822459698,-79.00272318162024,2530.86],
+      [-2.9026648867875338,-79.00250332430005,2530.42],[-2.9027721751481295,-79.00228346697986,2530.03],
+      [-2.9028796311467886,-79.00206327438354,2529.67],[-2.903018770739436,-79.00191340595484,2528.92],
+      [-2.9031585808843374,-79.00176286697388,2528.2],[-2.903158664703369,-79.00176286697388,2527.41],
+      [-2.9033517837524414,-79.00152683258057,2526.41],[-2.9035019874572754,-79.00146245956421,2525.28],
+      [-2.903662584722042,-79.00128040462732,2524.0],[-2.9038238525390625,-79.00109767913818,2522.7],
+      [-2.904000375419855,-79.00093716569245,2521.67],[-2.9041768983006477,-79.00077665224671,2520.69],
+      [-2.9043534211814404,-79.00061622262001,2519.7],[-2.904531955718994,-79.00045394897461,2518.63],
+      [-2.9045963287353516,-79.00041103363037,2517.6],[-2.904788861051202,-79.0002469997853,2516.48],
+      [-2.904981393367052,-79.00008296594024,2515.37],[-2.9051756858825684,-78.99991750717163,2514.33],
+      [-2.905282974243164,-78.99987459182739,2513.58],[-2.9054760932922363,-78.99987459182739,2512.99],
+      [-2.9056262969970703,-78.99998188018799,2512.41],[-2.905765352770686,-79.0001209359616,2511.98],
+      [-2.9059051629155874,-79.00026082992554,2511.61],[-2.9059696197509766,-79.00043249130249,2511.35],
+      [-2.9059696197509766,-79.00047540664673,2511.05],[-2.9059267044067383,-79.00053977966309,2510.75],
+      [-2.9056845512241125,-79.00066793896258,2510.41],[-2.9054423980414867,-79.00079609826207,2510.25],
+      [-2.9051971435546875,-79.00092601776123,2510.21],[-2.9049830697476864,-79.00112927891314,2510.22],
+      [-2.9047679901123047,-79.0013337135315,2510.13],[-2.9046928882598877,-79.0014838334173,2510.22],
+      [-2.9046177864074707,-79.00163412094116,2510.43],[-2.904503373429179,-79.00184853002429,2510.74],
+      [-2.9044405929744244,-79.00196612812579,2511.11],[-2.9044405091553926,-79.00196612812579,2511.43],
+      [-2.9043889604508877,-79.00206293910742,2511.85],[-2.9042743798345327,-79.00227785110474,2512.43],
+      [-2.9041242599487305,-79.00247097015381,2512.91],[-2.9039525985717773,-79.002685546875,2513.19],
+      [-2.903866767883301,-79.00262117385864,2513.59],[-2.9037167318165302,-79.00281932204962,2513.75],
+      [-2.9035667795687914,-79.0030174702406,2514.13],[-2.9034168273210526,-79.00321561843157,2514.54],
+      [-2.903265953063965,-79.00341510772705,2515.17],[-2.9033517837524414,-79.00345802307129,2515.51],
+      [-2.90354423224926,-79.00361484847963,2515.91],[-2.90373676456511,-79.00377167388797,2516.31],
+      [-2.903931140899658,-79.00393009185791,2516.5],[-2.9039525985717773,-79.00390863418579,2516.69],
+      [-2.9040169715881348,-79.00382280349731,2516.83],[-2.904188046231866,-79.00395825505257,2517.03],
+      [-2.904359120875597,-79.00409370660782,2517.2],[-2.904531955718994,-79.00423049926758,2517.34],
+      [-2.9047250747680664,-79.00429487228394,2517.35],[-2.9045963287353516,-79.00446653366089,2517.5],
+      [-2.9045747872442007,-79.00448799133301,2517.62],[-2.9045748710632324,-79.00448799133301,2517.76],
+      [-2.904682159423828,-79.00457382202148,2517.87],[-2.904767906293273,-79.00463819503784,2518.03],
+      [-2.904789447784424,-79.00465965270996,2518.25],[-2.9049766156822443,-79.00481471791863,2518.53],
+      [-2.9051637835800648,-79.00496978312731,2518.87],[-2.9053509514778852,-79.00512484833598,2519.24],
+      [-2.90536486543715,-79.00513641536236,2519.59],[-2.9055404663085938,-79.00528192520142,2520.39],
+      [-2.9054674599319696,-79.0055781416595,2520.84],[-2.9053944535553455,-79.00587435811758,2521.32],
+      [-2.9053214471787214,-79.0061706583947,2521.89],[-2.9052484408020973,-79.00646687485278,2522.32],
+      [-2.9051756858825684,-79.00676250457764,2522.58],[-2.9051541443914175,-79.00680541992188,2522.8],
+      [-2.905240058898926,-79.006826877594,2523.03],[-2.905521774664521,-79.00690365582705,2523.17],
+      [-2.9058034904301167,-79.00698051787913,2523.03],[-2.906085206195712,-79.00705729611218,2522.92],
+      [-2.9063669219613075,-79.00713415816426,2523.01],[-2.906656265258789,-79.00721311569214,2523.03],
+      [-2.906742012128234,-79.00721311569214,2522.93],[-2.9068278428167105,-79.00721311569214,2522.75],
+      [-2.906892215833068,-79.0071702003479,2522.53],[-2.907085418701172,-79.00714874267578,2522.18],
+      [-2.907235622406006,-79.00725603103638,2521.92],[-2.907278537750244,-79.00732040405273,2521.71],
+      [-2.9075145721435547,-79.00742769241333,2521.49],[-2.9077635146677494,-79.00749877095222,2521.34],
+      [-2.908012541010976,-79.00756993331015,2521.15],[-2.9082655906677246,-79.00764226913452,2520.97],
+      [-2.908265506848693,-79.00764226913452,2520.94],[-2.9085535928606987,-79.00772759690881,2521.04],
+      [-2.9088448639959097,-79.00781393051147,2521.28],[-2.9091364704072475,-79.00789213366807,2521.51],
+      [-2.909428160637617,-79.00797042064369,2521.5],[-2.9097246285527945,-79.00804996490479,2521.51],
+      [-2.9099607467651367,-79.00811433792114,2521.79],[-2.910025119781494,-79.00813579559326,2522.16],
+      [-2.910265177488327,-79.00819974951446,2522.65],[-2.91050523519516,-79.00826378725469,2523.12],
+      [-2.9107453767210245,-79.00832782499492,2523.64],[-2.9109907150268555,-79.00839328765869,2524.23],
+      [-2.911033546552062,-79.00837182998657,2524.64],[-2.911098003387451,-79.00837182998657,2525.01],
+      [-2.911183750256896,-79.00843620300293,2525.34],[-2.911205291748047,-79.00845766067505,2525.58],
+      [-2.9112696647644043,-79.00850057601929,2525.76],[-2.9115531407296658,-79.00857676751912,2525.9],
+      [-2.911836700513959,-79.00865295901895,2525.79],[-2.912120260298252,-79.0087292343378,2525.59],
+      [-2.9124038200825453,-79.00880542583764,2525.44],[-2.9126873798668385,-79.00888161733747,2525.2],
+      [-2.9129708558321,-79.00895789265633,2524.73],[-2.9132652282714844,-79.00903701782227,2524.24],
+      [-2.9133509751409292,-79.00905847549438,2523.81],[-2.913501262664795,-79.00910139083862,2523.36],
+      [-2.9137679748237133,-79.00916534475982,2522.86],[-2.9140346869826317,-79.00922938250005,2522.37],
+      [-2.914301482960582,-79.00929342024028,2521.85],[-2.914574146270752,-79.00935888290405,2521.41],
+      [-2.91487455368042,-79.00944471359253,2521.13],[-2.9149603843688965,-79.00944471359253,2520.71],
+      [-2.9151535034179688,-79.00950908660889,2520.3],[-2.9154324531555176,-79.00957345962524,2519.76],
+      [-2.9154967423528433,-79.00976657867432,2519.28],[-2.9156684037297964,-79.0096378326416,2518.95],
+      [-2.9157543182373047,-79.00965929031372,2518.71],[-2.915775692090392,-79.00965929031372,2518.54],
+      [-2.9158830642700195,-79.00965929031372,2518.43],[-2.9159045219421387,-79.00968074798584,2518.42],
+      [-2.915968894958496,-79.00972366333008,2518.49],[-2.9160118103027344,-79.00980949401855,2518.67],
+      [-2.9160118103027344,-79.00983095169067,2518.92],[-2.9161620140075684,-79.00993824005127,2519.33],
+      [-2.9164323303848505,-79.01001644320786,2519.84],[-2.9167026467621326,-79.01009473018348,2520.36],
+      [-2.9169774055480957,-79.01017427444458,2520.88],[-2.917041778564453,-79.01021718978882,2521.35],
+      [-2.9170846939086914,-79.01028156280518,2521.83],[-2.9170846100896597,-79.01047468185425,2522.31],
+      [-2.917120400816202,-79.01071800850332,2522.66],[-2.9171561915427446,-79.01096133515239,2523.27],
+      [-2.917191982269287,-79.0112042427063,2524.13],[-2.917242022231221,-79.01142602786422,2524.94],
+      [-2.917292146012187,-79.01164789684117,2525.74],[-2.917342185974121,-79.01186943054199,2526.49],
+      [-2.9173099156469107,-79.01207336224616,2527.04],[-2.9172778129577637,-79.01227712631226,2527.46],
+      [-2.9172348137944937,-79.0124596003443,2527.97],[-2.9171918984502554,-79.01264190673828,2528.57],
+      [-2.9172134399414062,-79.01287794113159,2529.26],[-2.917277729138732,-79.01313543319702,2529.88],
+      [-2.9172884579747915,-79.01333944872022,2530.55],[-2.917299186810851,-79.01354312896729,2531.27],
+      [-2.917299270629883,-79.01369333267212,2532.07],[-2.9173421021550894,-79.01382207870483,2532.88],
+      [-2.9174065589904785,-79.01399374008179,2533.62],[-2.917449474334717,-79.01407957077026,2534.16],
+      [-2.917513847351074,-79.01420831680298,2534.67],[-2.917524576187134,-79.01439079083502,2535.4],
+      [-2.9175353050231934,-79.014573097229,2535.97],[-2.917503034695983,-79.01487367227674,2536.32],
+      [-2.917470932006836,-79.01517391204834,2536.71],[-2.917513847351074,-79.01538848876953,2537.18],
+      [-2.9176130890846252,-79.01557272300124,2537.66]
+    ];
+
+    const KM_REFERENCES = [
+      "Felipe II e Isabela Católica",
+      "Primero de Mayo (dos cuadras después del puente de la Av. Pichincha)",
+      "10 de Agosto y Av. Loja",
+      "Av. Loja y Remigio Crespo",
+      "Subida de La Condamine",
+      "Luis Cordero · Parque Calderón",
+      "Bajada de Todos Santos",
+      "Florencia Astudillo · Fray Vicente Solano",
+      "Tres Puentes",
+      "Mall del Río · Meta"
+    ];
+
+    const STRATEGY_META = {
+      progressive: {
+        label: "Progresiva (Recomendada)",
+        desc: "Arranque medido en los primeros kilómetros, adaptación respetuosa a la pendiente del GPX y cierre progresivo hacia Mall del Río.",
+        factors: [1.02, 1.015, 1.01, 1.005, 1.005, 1.00, 0.992, 0.988, 0.985, 0.98]
+      },
+      constant: {
+        label: "Pace Constante",
+        desc: "Busca sostener un ritmo cercano al pace meta con pequeñas correcciones por elevación del track.",
+        factors: [1.005, 1.003, 1.002, 1.00, 1.002, 1.00, 0.996, 0.996, 0.996, 1.00]
+      },
+      aggressive: {
+        label: "Agresiva",
+        desc: "Salida viva y aprovechamiento rápido de tramos favorables, exigiendo mayor control en el cierre.",
+        factors: [0.982, 0.985, 0.988, 0.992, 0.998, 1.002, 1.005, 1.01, 1.015, 1.017]
+      }
+    };
+
+    function haversineMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = d => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function buildTrackSamples() {
+      const cumDist = [0];
+      for (let i = 1; i < GPX_RAW.length; i++) {
+        const d = haversineMeters(GPX_RAW[i - 1][0], GPX_RAW[i - 1][1], GPX_RAW[i][0], GPX_RAW[i][1]);
+        cumDist.push(cumDist[i - 1] + d);
+      }
+      const totalMeters = cumDist[cumDist.length - 1] || 1;
+      const samples = [];
+      const steps = 200; // cada 0.05 km en 10 km
+      let idx = 0;
+
+      for (let s = 0; s <= steps; s++) {
+        const targetKm = (s / steps) * 10;
+        const targetGpxDist = (targetKm / 10) * totalMeters;
+        while (idx < cumDist.length - 2 && cumDist[idx + 1] < targetGpxDist) {
+          idx++;
+        }
+        const d0 = cumDist[idx];
+        const d1 = cumDist[idx + 1];
+        const t = d1 > d0 ? Math.min(1, Math.max(0, (targetGpxDist - d0) / (d1 - d0))) : 0;
+        const lat = GPX_RAW[idx][0] + (GPX_RAW[idx + 1][0] - GPX_RAW[idx][0]) * t;
+        const lon = GPX_RAW[idx][1] + (GPX_RAW[idx + 1][1] - GPX_RAW[idx][1]) * t;
+        const ele = GPX_RAW[idx][2] + (GPX_RAW[idx + 1][2] - GPX_RAW[idx][2]) * t;
+        samples.push({ km: targetKm, lat, lon, ele });
+      }
+      return samples;
+    }
+
+    const TRACK = buildTrackSamples();
+
+    let state = {
+      paceSec: 270, // 4:30 /km
+      strategy: "progressive",
+      scrubKm: 5.0
+    };
+
+    function formatPace(secPerKm) {
+      const rounded = Math.max(1, Math.round(secPerKm));
+      const m = Math.floor(rounded / 60);
+      const s = rounded % 60;
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function formatDurationHMS(totalSec) {
+      const r = Math.max(0, Math.round(totalSec));
+      const h = Math.floor(r / 3600);
+      const m = Math.floor((r % 3600) / 60);
+      const s = r % 60;
+      return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function formatDurationMS(totalSec) {
+      const r = Math.max(0, Math.round(totalSec));
+      const m = Math.floor(r / 60);
+      const s = r % 60;
+      return `${m}m ${String(s).padStart(2, "0")}s`;
+    }
+
+    function computeKmSplits() {
+      const rawFactors = STRATEGY_META[state.strategy].factors;
+      const avgFactor = rawFactors.reduce((a, b) => a + b, 0) / rawFactors.length;
+      const normalizedFactors = rawFactors.map(f => f / avgFactor);
+
+      let cumTime = 0;
+      const splits = [];
+
+      for (let k = 0; k < 10; k++) {
+        const kmStart = k;
+        const kmEnd = k + 1;
+        const s0 = TRACK.find(p => p.km >= kmStart) || TRACK[0];
+        const s1 = [...TRACK].reverse().find(p => p.km <= kmEnd) || TRACK[TRACK.length - 1];
+        const eleDelta = s1.ele - s0.ele;
+        const slopeAdj = Math.max(-0.03, Math.min(0.035, (eleDelta / 1000) * 0.12));
+        const paceSec = state.paceSec * normalizedFactors[k] * (1 + slopeAdj);
+        cumTime += paceSec;
+
+        splits.push({
+          km: kmEnd,
+          ref: KM_REFERENCES[k],
+          eleEnd: s1.ele,
+          eleDelta,
+          paceSec,
+          cumTime
+        });
+      }
+      return splits;
+    }
+
+    function getCumulativeTimeAtKm(targetKm, splits) {
+      if (targetKm <= 0) return 0;
+      const clamped = Math.min(10, targetKm);
+      const idx = Math.min(9, Math.floor(clamped));
+      const prevCum = idx === 0 ? 0 : splits[idx - 1].cumTime;
+      const frac = clamped - idx;
+      return prevCum + splits[idx].paceSec * frac;
+    }
+
+    function getPaceAtKm(targetKm, splits) {
+      const idx = Math.min(9, Math.max(0, Math.floor(Math.min(9.99, targetKm))));
+      return splits[idx].paceSec;
+    }
+
+    function renderStrategyButtons() {
+      const btns = document.querySelectorAll(".strategy-btn");
+      btns.forEach(btn => {
+        const key = btn.dataset.strategy;
+        const active = key === state.strategy;
+        btn.className = active
+          ? "strategy-btn text-left p-3 rounded-xl border-2 border-ron-black bg-ron-soft transition cursor-pointer"
+          : "strategy-btn text-left p-3 rounded-xl border border-ron-border bg-white hover:bg-ron-soft/60 transition cursor-pointer";
+      });
+      document.getElementById("strategy-summary").textContent = STRATEGY_META[state.strategy].desc;
+    }
+
+    function renderFuelCards(totalSec) {
+      const minutes = totalSec / 60;
+      document.getElementById("fuel-duration-badge").textContent = `Duración: ${formatDurationMS(totalSec)}`;
+
+      let cards = [];
+      if (minutes <= 40) {
+        cards = [
+          {
+            tag: "Pre-Carrera",
+            color: "text-solca-indigo",
+            title: "1 Gel sin cafeína (10–15 min antes)",
+            detail: "A ritmo rápido (<40 min), los depósitos de glucógeno cubren la distancia; un gel previo aporta energía inmediata sin sobrecarga digestiva."
+          },
+          {
+            tag: "Durante (Km 5–6)",
+            color: "text-solca-emerald",
+            title: "Agua en Puntos 2 o 3 (opcional)",
+            detail: "Sorbo corto de agua en Av. Loja / Remigio Crespo o Luis Cordero y Calle Larga según sensación térmica."
+          },
+          {
+            tag: "Cafeína",
+            color: "text-solca-cyan",
+            title: "Opcional si ya la toleras en ritmos altos",
+            detail: "En esfuerzos de ~35–40 min no es estrictamente necesaria; prioriza comodidad gastrointestinal."
+          }
+        ];
+      } else if (minutes <= 58) {
+        cards = [
+          {
+            tag: "Pre-Carrera",
+            color: "text-solca-indigo",
+            title: "1 Gel base (15 min antes)",
+            detail: "Llega con energía disponible tras tu desayuno practicado 2 horas antes."
+          },
+          {
+            tag: "Durante (Km 5)",
+            color: "text-solca-magenta",
+            title: "1 Gel (con cafeína si la usas)",
+            detail: "Tómala cerca del Km 5 (subida de La Condamine / antes del Punto 3 en Calle Larga) acompañada de agua."
+          },
+          {
+            tag: "Hidratación",
+            color: "text-solca-emerald",
+            title: "Puntos 2, 3 y 4",
+            detail: "Hidratación breve en los puestos oficiales de la ruta y cierre en Mall del Río."
+          }
+        ];
+      } else {
+        cards = [
+          {
+            tag: "Pre-Carrera",
+            color: "text-solca-indigo",
+            title: "1 Gel sin cafeína (15 min antes)",
+            detail: "Inicia con carga de carbohidratos fácil de asimilar antes de la salida."
+          },
+          {
+            tag: "Durante (Km 4.5–5.5)",
+            color: "text-solca-magenta",
+            title: "1 Gel con cafeína (~45–55 min)",
+            detail: "Tómalo antes de la segunda mitad y del tramo de adoquín del Centro Histórico con agua del Punto 2 o 3."
+          },
+          {
+            tag: "Hidratación",
+            color: "text-solca-emerald",
+            title: "Agua en Puntos 1, 2, 3 y 4",
+            detail: "Mantén sorbos regulares en cada puesto oficial para sostener el ritmo hasta Mall del Río."
+          }
+        ];
+      }
+
+      const container = document.getElementById("fuel-cards");
+      container.innerHTML = cards
+        .map(
+          c => `
+          <div class="border border-ron-border rounded-xl p-4 bg-ron-soft/50">
+            <div class="text-[11px] font-mono font-bold uppercase ${c.color}">${c.tag}</div>
+            <div class="text-sm font-bold text-ron-black mt-1">${c.title}</div>
+            <p class="text-xs text-ron-gray mt-1.5 leading-relaxed">${c.detail}</p>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderSplitsTable(splits) {
+      const tbody = document.getElementById("splits-tbody");
+      const activeKm = Math.min(10, Math.max(1, Math.ceil(state.scrubKm || 1)));
+
+      tbody.innerHTML = splits
+        .map(sp => {
+          const isCurrent = sp.km === activeKm;
+          const deltaLabel =
+            sp.eleDelta >= 0
+              ? `<span class="text-solca-magenta font-mono text-xs ml-1">+${sp.eleDelta.toFixed(0)}m</span>`
+              : `<span class="text-solca-emerald font-mono text-xs ml-1">${sp.eleDelta.toFixed(0)}m</span>`;
+
+          return `
+            <tr
+              data-km="${sp.km}"
+              class="split-row cursor-pointer transition ${
+                isCurrent ? "bg-sky-50/80 font-semibold" : "hover:bg-ron-soft/70"
+              }"
+            >
+              <td class="py-3 px-4 font-mono font-bold text-ron-black">Km ${sp.km}</td>
+              <td class="py-3 px-4 text-ron-charcoal">${sp.ref}</td>
+              <td class="py-3 px-4 font-mono text-ron-charcoal">
+                ${sp.eleEnd.toFixed(0)} m ${deltaLabel}
+              </td>
+              <td class="py-3 px-4 font-mono font-bold text-solca-indigo">${formatPace(sp.paceSec)} /km</td>
+              <td class="py-3 px-4 font-mono font-bold text-ron-black">${formatDurationHMS(sp.cumTime)}</td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      tbody.querySelectorAll(".split-row").forEach(row => {
+        row.addEventListener("click", () => {
+          const k = Number(row.dataset.km);
+          state.scrubKm = k;
+          document.getElementById("track-scrub-slider").value = Math.round(k * 100);
+          renderAll();
+        });
+      });
+    }
+
+    function renderElevationAndMap(splits) {
+      const eles = TRACK.map(p => p.ele);
+      const minEle = Math.floor(Math.min(...eles) - 2);
+      const maxEle = Math.ceil(Math.max(...eles) + 2);
+
+      const svgW = 700;
+      const svgH = 220;
+      const padX = 12;
+      const padTop = 16;
+      const padBot = 24;
+      const plotW = svgW - padX * 2;
+      const plotH = svgH - padTop - padBot;
+
+      const xFromKm = km => padX + (km / 10) * plotW;
+      const yFromEle = ele => padTop + (1 - (ele - minEle) / (maxEle - minEle || 1)) * plotH;
+
+      // Grid horizontal
+      const gridEl = document.getElementById("ele-grid");
+      let gridHtml = "";
+      for (let i = 0; i <= 3; i++) {
+        const y = padTop + (i / 3) * plotH;
+        const val = Math.round(maxEle - (i / 3) * (maxEle - minEle));
+        gridHtml += `<line x1="${padX}" y1="${y}" x2="${svgW - padX}" y2="${y}" stroke="#f1f5f9" stroke-width="1" />`;
+        gridHtml += `<text x="${padX + 4}" y="${y - 4}" fill="#9ca3af" font-size="10" font-family="JetBrains Mono, monospace">${val}m</text>`;
+      }
+      gridEl.innerHTML = gridHtml;
+
+      const pts = TRACK.map(p => `${xFromKm(p.km).toFixed(1)},${yFromEle(p.ele).toFixed(1)}`);
+      const linePath = `M ${pts.join(" L ")}`;
+      const areaPath = `M ${xFromKm(0).toFixed(1)},${(padTop + plotH).toFixed(1)} L ${pts.join(" L ")} L ${xFromKm(10).toFixed(1)},${(padTop + plotH).toFixed(1)} Z`;
+
+      document.getElementById("ele-line").setAttribute("d", linePath);
+      document.getElementById("ele-area").setAttribute("d", areaPath);
+
+      // Interpolar punto exacto para scrubKm
+      const clampedKm = Math.min(10, Math.max(0, state.scrubKm));
+      const exactIdx = (clampedKm / 10) * (TRACK.length - 1);
+      const i0 = Math.floor(exactIdx);
+      const i1 = Math.min(TRACK.length - 1, i0 + 1);
+      const frac = exactIdx - i0;
+      const curSample = {
+        km: clampedKm,
+        lat: TRACK[i0].lat + (TRACK[i1].lat - TRACK[i0].lat) * frac,
+        lon: TRACK[i0].lon + (TRACK[i1].lon - TRACK[i0].lon) * frac,
+        ele: TRACK[i0].ele + (TRACK[i1].ele - TRACK[i0].ele) * frac
+      };
+
+      const cx = xFromKm(curSample.km);
+      const cy = yFromEle(curSample.ele);
+      document.getElementById("ele-cursor-line").setAttribute("x1", cx.toFixed(1));
+      document.getElementById("ele-cursor-line").setAttribute("x2", cx.toFixed(1));
+      document.getElementById("ele-cursor-dot").setAttribute("cx", cx.toFixed(1));
+      document.getElementById("ele-cursor-dot").setAttribute("cy", cy.toFixed(1));
+
+      // Mapa SVG escalado desde lat/lon reales del GPX
+      const lats = TRACK.map(p => p.lat);
+      const lons = TRACK.map(p => p.lon);
+      const minLat = Math.min(...lats);
+      const maxLat = Math.max(...lats);
+      const minLon = Math.min(...lons);
+      const maxLon = Math.max(...lons);
+
+      const mapW = 360;
+      const mapH = 220;
+      const mPad = 18;
+      const spanLat = maxLat - minLat || 0.001;
+      const spanLon = maxLon - minLon || 0.001;
+      const scale = Math.min((mapW - mPad * 2) / spanLon, (mapH - mPad * 2) / spanLat);
+      const offsetX = (mapW - spanLon * scale) / 2;
+      const offsetY = (mapH - spanLat * scale) / 2;
+
+      const toMapPt = (lat, lon) => [
+        offsetX + (lon - minLon) * scale,
+        mapH - (offsetY + (lat - minLat) * scale)
+      ];
+
+      const allMapCoords = TRACK.map(p => toMapPt(p.lat, p.lon));
+      document
+        .getElementById("map-route-base")
+        .setAttribute("points", allMapCoords.map(c => `${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" "));
+
+      const doneCoords = allMapCoords.slice(0, i0 + 1);
+      const curMapPt = toMapPt(curSample.lat, curSample.lon);
+      doneCoords.push(curMapPt);
+      document
+        .getElementById("map-route-done")
+        .setAttribute("points", doneCoords.map(c => `${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" "));
+
+      const startPt = allMapCoords[0];
+      const endPt = allMapCoords[allMapCoords.length - 1];
+      document.getElementById("map-checkpoints").innerHTML = `
+        <circle cx="${startPt[0].toFixed(1)}" cy="${startPt[1].toFixed(1)}" r="5" fill="#059669" stroke="#ffffff" stroke-width="1.5" />
+        <circle cx="${endPt[0].toFixed(1)}" cy="${endPt[1].toFixed(1)}" r="5" fill="#111111" stroke="#ffffff" stroke-width="1.5" />
+      `;
+
+      const runnerDot = document.getElementById("map-runner-dot");
+      runnerDot.setAttribute("cx", curMapPt[0].toFixed(1));
+      runnerDot.setAttribute("cy", curMapPt[1].toFixed(1));
+
+      // Lectura en vivo
+      const curPace = getPaceAtKm(curSample.km, splits);
+      const curTime = getCumulativeTimeAtKm(curSample.km, splits);
+      const refIdx = Math.min(9, Math.max(0, Math.floor(Math.min(9.99, curSample.km))));
+
+      document.getElementById("pt-km").textContent = `KM ${curSample.km.toFixed(2)}`;
+      document.getElementById("pt-ele").textContent = `${curSample.ele.toFixed(0)} m`;
+      document.getElementById("pt-pace").textContent = `${formatPace(curPace)} /km`;
+      document.getElementById("pt-time").textContent = formatDurationHMS(curTime);
+      document.getElementById("pt-sector-label").textContent = `Km ${refIdx + 1}: ${KM_REFERENCES[refIdx]}`;
+    }
+
+    function renderAll() {
+      document.getElementById("pace-display").textContent = formatPace(state.paceSec);
+      renderStrategyButtons();
+      const splits = computeKmSplits();
+      const totalSec = splits[splits.length - 1].cumTime;
+      document.getElementById("total-time-display").textContent = formatDurationHMS(totalSec);
+      renderFuelCards(totalSec);
+      renderElevationAndMap(splits);
+      renderSplitsTable(splits);
+    }
+
+    // Eventos
+    document.getElementById("pace-slider").addEventListener("input", e => {
+      state.paceSec = Number(e.target.value);
+      renderAll();
+    });
+
+    document.querySelectorAll(".strategy-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.strategy = btn.dataset.strategy;
+        renderAll();
+      });
+    });
+
+    document.getElementById("track-scrub-slider").addEventListener("input", e => {
+      state.scrubKm = Number(e.target.value) / 100;
+      renderAll();
+    });
+
+    function scrubFromSvgEvent(svgEl, clientX) {
+      const rect = svgEl.getBoundingClientRect();
+      if (!rect.width) return;
+      const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+      const kmVal = Math.round(ratio * 1000) / 100;
+      state.scrubKm = kmVal;
+      document.getElementById("track-scrub-slider").value = Math.round(kmVal * 100);
+      renderAll();
+    }
+
+    const eleSvg = document.getElementById("elevation-svg");
+    let draggingEle = false;
+    eleSvg.addEventListener("pointerdown", e => {
+      draggingEle = true;
+      eleSvg.setPointerCapture(e.pointerId);
+      scrubFromSvgEvent(eleSvg, e.clientX);
+    });
+    eleSvg.addEventListener("pointermove", e => {
+      if (draggingEle) scrubFromSvgEvent(eleSvg, e.clientX);
+    });
+    eleSvg.addEventListener("pointerup", () => {
+      draggingEle = false;
+    });
+
+    // Click en el mapa busca el punto GPX más cercano
+    const mapSvg = document.getElementById("map-svg");
+    mapSvg.addEventListener("click", e => {
+      const rect = mapSvg.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const mx = ((e.clientX - rect.left) / rect.width) * 360;
+      const my = ((e.clientY - rect.top) / rect.height) * 220;
+
+      const lats = TRACK.map(p => p.lat);
+      const lons = TRACK.map(p => p.lon);
+      const minLat = Math.min(...lats);
+      const maxLat = Math.max(...lats);
+      const minLon = Math.min(...lons);
+      const maxLon = Math.max(...lons);
+      const mPad = 18;
+      const scale = Math.min((360 - mPad * 2) / (maxLon - minLon || 0.001), (220 - mPad * 2) / (maxLat - minLat || 0.001));
+      const offsetX = (360 - (maxLon - minLon) * scale) / 2;
+      const offsetY = (220 - (maxLat - minLat) * scale) / 2;
+
+      let bestKm = state.scrubKm;
+      let bestDist = Infinity;
+      TRACK.forEach(p => {
+        const px = offsetX + (p.lon - minLon) * scale;
+        const py = 220 - (offsetY + (p.lat - minLat) * scale);
+        const d = Math.hypot(px - mx, py - my);
+        if (d < bestDist) {
+          bestDist = d;
+          bestKm = p.km;
+        }
+      });
+      state.scrubKm = Number(bestKm.toFixed(2));
+      document.getElementById("track-scrub-slider").value = Math.round(state.scrubKm * 100);
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
