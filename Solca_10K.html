@@ -13,9 +13,11 @@
             ron: {
               black: '#111111',
               charcoal: '#1f2937',
-              gray: '#6b7280',
+              gray: '#4b5563',
+              muted: '#6b7280',
               border: '#e5e7eb',
-              soft: '#f9fafb'
+              soft: '#f9fafb',
+              canvas: '#f1f5f9'
             },
             solca: {
               magenta: '#e11d74',
@@ -35,72 +37,90 @@
   </script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
-    body { font-family: 'Inter', system-ui, sans-serif; background-color: #ffffff; color: #111111; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f1f5f9;
+      color: #111111;
+    }
     .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Slider Pace Meta */
     input[type="range"].ron-slider {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 6px;
+      height: 8px;
       background: #e5e7eb;
       border-radius: 999px;
       outline: none;
+      cursor: pointer;
     }
     input[type="range"].ron-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       background: #111111;
       border: 3px solid #ffffff;
-      box-shadow: 0 0 0 1px #111111, 0 2px 6px rgba(0,0,0,0.18);
+      box-shadow: 0 0 0 2px #4338ca, 0 4px 10px rgba(17, 17, 17, 0.25);
       cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    input[type="range"].ron-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.08);
     }
     input[type="range"].ron-slider::-moz-range-thumb {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       background: #111111;
       border: 3px solid #ffffff;
-      box-shadow: 0 0 0 1px #111111, 0 2px 6px rgba(0,0,0,0.18);
+      box-shadow: 0 0 0 2px #4338ca, 0 4px 10px rgba(17, 17, 17, 0.25);
       cursor: pointer;
     }
+
+    /* Slider Track Continuo */
     input[type="range"].route-slider {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 5px;
-      background: #e5e7eb;
+      height: 8px;
+      background: #cbd5e1;
       border-radius: 999px;
       outline: none;
+      cursor: pointer;
     }
     input[type="range"].route-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 18px;
-      height: 18px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       background: #e11d74;
-      border: 2.5px solid #ffffff;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 2px #111111, 0 3px 8px rgba(225, 29, 116, 0.4);
       cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    input[type="range"].route-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
     }
     input[type="range"].route-slider::-moz-range-thumb {
-      width: 18px;
-      height: 18px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       background: #e11d74;
-      border: 2.5px solid #ffffff;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 2px #111111, 0 3px 8px rgba(225, 29, 116, 0.4);
       cursor: pointer;
     }
   </style>
 </head>
-<body class="bg-white text-ron-black antialiased selection:bg-black selection:text-white">
+<body class="bg-ron-canvas text-ron-black antialiased selection:bg-solca-magenta selection:text-white">
 
   <!-- ENCABEZADO PRINCIPAL (LÍNEA GRÁFICA RONCLUB) -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-ron-border">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3 min-w-0">
         <a href="#" class="flex items-center shrink-0" aria-label="RonClub">
@@ -117,14 +137,14 @@
             <text x="190" y="92" fill="#111111" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="96" letter-spacing="-3">nClub.</text>
           </svg>
         </a>
-        <span class="h-5 w-px bg-ron-border hidden sm:inline-block"></span>
-        <span class="text-xs font-semibold tracking-widest uppercase text-ron-gray hidden sm:inline-block truncate">
+        <span class="h-5 w-px bg-slate-300 hidden sm:inline-block"></span>
+        <span class="text-xs font-bold tracking-widest uppercase text-ron-charcoal hidden sm:inline-block truncate">
           Team ZN2 · Calculadora de Estrategia
         </span>
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <span class="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded border border-ron-border text-ron-charcoal bg-ron-soft">
+        <span class="text-[11px] font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-ron-black text-white shadow-xs">
           10K SOLCA · 2026
         </span>
       </div>
@@ -132,43 +152,47 @@
   </header>
 
   <!-- CONTENIDO PRINCIPAL -->
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-7 space-y-7">
 
-    <!-- TÍTULO Y DATOS OBJETIVOS DEL RECORRIDO -->
-    <section class="border-b border-ron-border pb-6">
+    <!-- HERO DE ALTO CONTRASTE: TÍTULO Y DATOS OBJETIVOS DEL RECORRIDO -->
+    <section class="rounded-2xl bg-ron-black text-white p-6 sm:p-7 shadow-md border border-slate-800 relative overflow-hidden">
+      <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-solca-magenta via-solca-cyan to-solca-emerald"></div>
+
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-widest text-ron-gray mb-1">
+          <div class="inline-flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-widest text-sky-400 mb-1.5">
+            <span class="w-2 h-2 rounded-full bg-solca-magenta"></span>
             Cuenca, Ecuador · ZN2 Solca 10k 2026 (GPX)
-          </p>
-          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ron-black">
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
             Estrategia de Carrera · 10K SOLCA Cuenca
           </h1>
         </div>
-        <p class="text-xs text-ron-gray font-mono">
-          Salida y Meta: Mall del Río · Superficie: 75% asfalto / 25% adoquín
-        </p>
+        <div class="text-xs font-mono text-slate-300 bg-white/10 border border-white/15 rounded-lg px-3 py-1.5 self-start md:self-auto">
+          Salida y Meta: <span class="text-white font-bold">Mall del Río</span> · 75% Asfalto / 25% Adoquín
+        </div>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
-        <div class="border border-ron-border rounded-xl p-3.5 bg-ron-soft/60">
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-ron-gray">Distancia</div>
-          <div class="text-xl font-extrabold text-solca-indigo tabular-nums mt-0.5">10.0 km</div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 mt-6">
+        <div class="rounded-xl p-4 bg-white/[0.06] border border-white/10 border-l-4 border-l-indigo-400">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Distancia Oficial</div>
+          <div class="text-2xl font-black text-white tabular-nums mt-0.5">10.0 <span class="text-sm font-bold text-indigo-300">km</span></div>
+          <div class="text-[11px] text-slate-400 font-mono mt-0.5">Circuito urbano</div>
         </div>
-        <div class="border border-ron-border rounded-xl p-3.5 bg-ron-soft/60">
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-ron-gray">Desnivel D+</div>
-          <div class="text-xl font-extrabold text-solca-magenta tabular-nums mt-0.5">119 m</div>
-          <div class="text-[11px] text-ron-gray font-mono mt-0.5">Cotas: 2,514 m – 2,573 m</div>
+        <div class="rounded-xl p-4 bg-white/[0.06] border border-white/10 border-l-4 border-l-solca-magenta">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Desnivel D+</div>
+          <div class="text-2xl font-black text-rose-400 tabular-nums mt-0.5">119 <span class="text-sm font-bold">m</span></div>
+          <div class="text-[11px] text-slate-300 font-mono mt-0.5">2,514 m – 2,573 m</div>
         </div>
-        <div class="border border-ron-border rounded-xl p-3.5 bg-ron-soft/60">
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-ron-gray">Terreno</div>
-          <div class="text-sm font-bold text-solca-cyan tabular-nums mt-1">75% Asfalto · 25% Adoquín</div>
-          <div class="text-[11px] text-ron-gray mt-0.5">Centro Histórico</div>
+        <div class="rounded-xl p-4 bg-white/[0.06] border border-white/10 border-l-4 border-l-solca-cyan">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Superficie</div>
+          <div class="text-sm sm:text-base font-extrabold text-sky-300 tabular-nums mt-1">75% Asfalto · 25% Adoquín</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Tramo Centro Histórico</div>
         </div>
-        <div class="border border-ron-border rounded-xl p-3.5 bg-ron-soft/60">
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-ron-gray">Hidratación / Auxilios</div>
-          <div class="text-xl font-extrabold text-solca-emerald tabular-nums mt-0.5">5 puntos</div>
-          <div class="text-[11px] text-ron-gray mt-0.5">Oficiales en ruta y meta</div>
+        <div class="rounded-xl p-4 bg-white/[0.06] border border-white/10 border-l-4 border-l-solca-emerald">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Hidratación / Auxilios</div>
+          <div class="text-2xl font-black text-emerald-400 tabular-nums mt-0.5">5 <span class="text-sm font-bold">puntos</span></div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Oficiales en ruta y meta</div>
         </div>
       </div>
     </section>
@@ -176,27 +200,32 @@
     <!-- CAMPOS PRINCIPALES: PACE META + ESTRATEGIA -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <!-- Pace Meta -->
-      <div class="lg:col-span-6 border border-ron-border rounded-2xl p-5 sm:p-6 bg-white">
+      <div class="lg:col-span-6 border border-slate-200/90 border-t-4 border-t-solca-indigo rounded-2xl p-5 sm:p-6 bg-white shadow-sm">
         <div class="flex items-center justify-between mb-2">
-          <label for="pace-slider" class="text-xs font-bold uppercase tracking-wider text-ron-black">
+          <label for="pace-slider" class="text-xs font-extrabold uppercase tracking-wider text-ron-black">
             1. Pace Meta (min/km)
           </label>
-          <span class="text-xs font-mono text-ron-gray">Rango: 3:30 – 6:30</span>
+          <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-indigo-50 text-solca-indigo border border-indigo-200">
+            Rango: 3:30 – 6:30
+          </span>
         </div>
 
-        <div class="flex items-baseline justify-between my-3">
+        <div class="flex items-center justify-between my-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
           <div>
-            <span id="pace-display" class="text-4xl font-black text-solca-indigo tabular-nums">4:30</span>
-            <span class="text-sm font-semibold text-ron-gray ml-1">/km</span>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-ron-muted">Ritmo Objetivo</div>
+            <div class="mt-0.5">
+              <span id="pace-display" class="text-4xl font-black text-solca-indigo tabular-nums">4:30</span>
+              <span class="text-sm font-bold text-ron-gray ml-1">/km</span>
+            </div>
           </div>
-          <div class="text-right">
-            <div class="text-[11px] uppercase tracking-wider text-ron-gray font-semibold">Tiempo Estimado</div>
-            <div id="total-time-display" class="text-2xl font-extrabold text-solca-magenta tabular-nums">00:45:00</div>
+          <div class="text-right pl-4 border-l border-slate-200">
+            <div class="text-[10px] uppercase tracking-wider text-ron-muted font-bold">Tiempo Estimado</div>
+            <div id="total-time-display" class="text-2xl sm:text-3xl font-black text-solca-magenta tabular-nums mt-0.5">00:45:00</div>
           </div>
         </div>
 
-        <input id="pace-slider" type="range" min="210" max="390" step="5" value="270" class="ron-slider mt-2" />
-        <div class="flex justify-between text-[11px] font-mono text-ron-gray mt-2">
+        <input id="pace-slider" type="range" min="210" max="390" step="5" value="270" class="ron-slider mt-3" />
+        <div class="flex justify-between text-[11px] font-mono font-semibold text-ron-gray mt-2">
           <span>3:30 /km</span>
           <span>5:00 /km</span>
           <span>6:30 /km</span>
@@ -204,13 +233,13 @@
       </div>
 
       <!-- Estrategia -->
-      <div class="lg:col-span-6 border border-ron-border rounded-2xl p-5 sm:p-6 bg-white flex flex-col justify-between">
+      <div class="lg:col-span-6 border border-slate-200/90 border-t-4 border-t-solca-emerald rounded-2xl p-5 sm:p-6 bg-white shadow-sm flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-ron-black">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-ron-black">
               2. Estrategia de Carrera
             </span>
-            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-solca-emerald border border-emerald-200">
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
               Progresiva recomendada
             </span>
           </div>
@@ -254,12 +283,12 @@
           </div>
         </div>
 
-        <p id="strategy-summary" class="text-xs text-ron-charcoal bg-ron-soft border border-ron-border rounded-lg p-3 mt-4"></p>
+        <p id="strategy-summary" class="text-xs font-medium text-ron-charcoal bg-slate-100 border border-slate-200 rounded-xl p-3 mt-4 leading-relaxed"></p>
       </div>
     </section>
 
     <!-- RECOMENDACIÓN DE GEL / CAFEÍNA SEGÚN PACE -->
-    <section class="border border-ron-border rounded-2xl p-5 sm:p-6 bg-white">
+    <section class="border border-slate-200/90 border-t-4 border-t-solca-amber rounded-2xl p-5 sm:p-6 bg-white shadow-sm">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
         <div>
           <h2 class="text-base font-extrabold uppercase tracking-wide text-ron-black">
@@ -269,7 +298,7 @@
             Calculada según tu duración estimada en 10K y los puntos oficiales del recorrido.
           </p>
         </div>
-        <span id="fuel-duration-badge" class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-amber-50 text-solca-amber border border-amber-200 self-start sm:self-auto">
+        <span id="fuel-duration-badge" class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 self-start sm:self-auto">
           Duración: 45m 00s
         </span>
       </div>
@@ -278,68 +307,73 @@
     </section>
 
     <!-- ALTIMETRÍA CONTINUA Y MAPA DEL RECORRIDO GPX -->
-    <section class="border border-ron-border rounded-2xl p-5 sm:p-6 bg-white space-y-5">
+    <section class="border border-slate-200/90 border-t-4 border-t-solca-cyan rounded-2xl p-5 sm:p-6 bg-white shadow-sm space-y-5">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div>
           <h2 class="text-base font-extrabold uppercase tracking-wide text-ron-black">
             Altimetría Continua y Mapa del Recorrido (GPX)
           </h2>
           <p class="text-xs text-ron-gray">
-            Desliza el cursor, toca el gráfico o mueve el control continuo para recorrer toda la ruta de 0.00 km a 10.00 km.
+            Desliza el control continuo, arrastra sobre el perfil o toca el mapa para inspeccionar de 0.00 km a 10.00 km.
           </p>
         </div>
 
-        <div id="live-point-readout" class="flex flex-wrap items-center gap-2 text-xs font-mono bg-ron-soft border border-ron-border rounded-xl px-3.5 py-2 tabular-nums">
-          <span class="font-bold text-solca-magenta" id="pt-km">KM 5.00</span>
-          <span class="text-ron-gray">|</span>
-          <span class="font-bold text-solca-cyan" id="pt-ele">2,551 m</span>
-          <span class="text-ron-gray">|</span>
-          <span class="font-bold text-solca-indigo" id="pt-pace">4:30 /km</span>
-          <span class="text-ron-gray">|</span>
-          <span class="font-bold text-ron-black" id="pt-time">00:22:30</span>
+        <!-- Telemetría en vivo de alto contraste -->
+        <div id="live-point-readout" class="inline-flex flex-wrap items-center gap-2.5 text-xs font-mono bg-ron-black text-white rounded-xl px-4 py-2.5 shadow-xs tabular-nums">
+          <span class="font-extrabold text-rose-400" id="pt-km">KM 5.00</span>
+          <span class="text-slate-600">|</span>
+          <span class="font-bold text-sky-300" id="pt-ele">2,551 m</span>
+          <span class="text-slate-600">|</span>
+          <span class="font-bold text-indigo-300" id="pt-pace">4:30 /km</span>
+          <span class="text-slate-600">|</span>
+          <span class="font-extrabold text-emerald-400" id="pt-time">00:22:30</span>
         </div>
       </div>
 
-      <!-- Control continuo de distancia -->
-      <div class="bg-ron-soft border border-ron-border rounded-xl p-3.5">
-        <div class="flex items-center justify-between text-xs mb-1.5">
-          <span class="font-bold text-ron-black">Recorrer track continuo (0.00 – 10.00 km)</span>
-          <span id="pt-sector-label" class="font-semibold text-solca-cyan">Subida de La Condamine</span>
+      <!-- Control continuo de distancia (CORREGIDO: etiquetas limpias y sin falso "Mall del Río" hasta el Km 1) -->
+      <div class="bg-slate-900 text-white rounded-xl p-4 shadow-inner border border-slate-800">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs mb-2.5">
+          <span class="font-bold tracking-wide text-slate-200">
+            Recorrer track continuo (0.00 – 10.00 km)
+          </span>
+          <span id="pt-sector-label" class="font-mono font-bold text-sky-300 bg-sky-950/80 border border-sky-700/60 px-2.5 py-1 rounded-md">
+            Km 5 · Subida de La Condamine
+          </span>
         </div>
         <input id="track-scrub-slider" type="range" min="0" max="1000" step="5" value="500" class="route-slider" />
-        <div class="flex justify-between text-[10px] font-mono text-ron-gray mt-1">
-          <span>0.00 km · Mall del Río</span>
-          <span>2.50 km</span>
-          <span>5.00 km</span>
-          <span>7.50 km</span>
-          <span>10.00 km · Meta</span>
+        <div class="grid grid-cols-5 text-[10px] font-mono text-slate-400 mt-2">
+          <span class="text-left font-bold text-emerald-400">0 km · Salida</span>
+          <span class="text-center">2.5 km</span>
+          <span class="text-center">5.0 km</span>
+          <span class="text-center">7.5 km</span>
+          <span class="text-right font-bold text-rose-400">10 km · Meta</span>
         </div>
       </div>
 
       <!-- Dos gráficos sincronizados: Altimetría Continua + Mapa GPX -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         <!-- Gráfico de Altimetría Continua -->
-        <div class="lg:col-span-7 border border-ron-border rounded-xl p-4 bg-white flex flex-col justify-between">
-          <div class="flex items-center justify-between text-[11px] font-semibold text-ron-gray mb-2">
+        <div class="lg:col-span-7 border border-slate-200 rounded-xl p-4 bg-slate-50/70 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-[11px] font-bold text-ron-charcoal mb-2">
             <span>PERFIL ALTIMÉTRICO (m s. n. m.)</span>
-            <span class="text-solca-cyan font-mono">Toca o arrastra en el gráfico</span>
+            <span class="text-solca-cyan font-mono bg-sky-50 border border-sky-200 px-2 py-0.5 rounded">Toca o arrastra</span>
           </div>
-          <div class="relative w-full h-56 select-none">
+          <div class="relative w-full h-56 select-none bg-white rounded-lg border border-slate-200/80 p-2">
             <svg id="elevation-svg" viewBox="0 0 700 220" class="w-full h-full overflow-visible cursor-crosshair">
               <defs>
                 <linearGradient id="eleAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#0284c7" stop-opacity="0.28" />
-                  <stop offset="100%" stop-color="#0284c7" stop-opacity="0.02" />
+                  <stop offset="0%" stop-color="#0284c7" stop-opacity="0.36" />
+                  <stop offset="100%" stop-color="#0284c7" stop-opacity="0.04" />
                 </linearGradient>
               </defs>
               <g id="ele-grid"></g>
               <path id="ele-area" fill="url(#eleAreaGrad)"></path>
-              <path id="ele-line" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linejoin="round"></path>
-              <line id="ele-cursor-line" x1="350" y1="12" x2="350" y2="192" stroke="#e11d74" stroke-width="1.5" stroke-dasharray="4 3"></line>
-              <circle id="ele-cursor-dot" cx="350" cy="100" r="6" fill="#e11d74" stroke="#ffffff" stroke-width="2"></circle>
+              <path id="ele-line" fill="none" stroke="#0284c7" stroke-width="2.75" stroke-linejoin="round"></path>
+              <line id="ele-cursor-line" x1="350" y1="12" x2="350" y2="192" stroke="#e11d74" stroke-width="2" stroke-dasharray="4 3"></line>
+              <circle id="ele-cursor-dot" cx="350" cy="100" r="6.5" fill="#e11d74" stroke="#ffffff" stroke-width="2.5"></circle>
             </svg>
           </div>
-          <div class="flex justify-between text-[11px] font-mono text-ron-gray mt-2 pt-2 border-t border-ron-border/60">
+          <div class="flex justify-between text-[11px] font-mono font-semibold text-ron-gray mt-2 pt-2 border-t border-slate-200">
             <span>0 km</span>
             <span>2 km</span>
             <span>4 km</span>
@@ -350,20 +384,20 @@
         </div>
 
         <!-- Mapa del Circuito GPX -->
-        <div class="lg:col-span-5 border border-ron-border rounded-xl p-4 bg-white flex flex-col justify-between">
-          <div class="flex items-center justify-between text-[11px] font-semibold text-ron-gray mb-2">
-            <span>TRAZADO DEL CIRCUITO (LAT / LON)</span>
-            <span class="text-solca-magenta font-mono">ZN2 Solca 10k</span>
+        <div class="lg:col-span-5 border border-slate-200 rounded-xl p-4 bg-slate-50/70 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-[11px] font-bold text-ron-charcoal mb-2">
+            <span>TRAZADO DEL CIRCUITO (GPX)</span>
+            <span class="text-solca-magenta font-mono bg-rose-50 border border-rose-200 px-2 py-0.5 rounded">ZN2 Solca 10k</span>
           </div>
-          <div class="relative w-full h-56 flex items-center justify-center bg-ron-soft/50 rounded-lg border border-ron-border/70 p-2 select-none">
+          <div class="relative w-full h-56 flex items-center justify-center bg-slate-900 rounded-lg border border-slate-800 p-2 select-none shadow-inner">
             <svg id="map-svg" viewBox="0 0 360 220" class="w-full h-full cursor-pointer">
-              <polyline id="map-route-base" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline>
-              <polyline id="map-route-done" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              <polyline id="map-route-base" fill="none" stroke="#475569" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              <polyline id="map-route-done" fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
               <g id="map-checkpoints"></g>
-              <circle id="map-runner-dot" cx="180" cy="110" r="7" fill="#e11d74" stroke="#ffffff" stroke-width="2.5"></circle>
+              <circle id="map-runner-dot" cx="180" cy="110" r="7.5" fill="#e11d74" stroke="#ffffff" stroke-width="2.5"></circle>
             </svg>
           </div>
-          <div class="flex items-center justify-between text-[11px] text-ron-gray mt-2 pt-2 border-t border-ron-border/60">
+          <div class="flex items-center justify-between text-[11px] font-medium text-ron-charcoal mt-2 pt-2 border-t border-slate-200">
             <span class="inline-flex items-center gap-1.5">
               <span class="w-2.5 h-2.5 rounded-full bg-solca-emerald inline-block"></span> Salida / Meta
             </span>
@@ -376,28 +410,31 @@
 
       <!-- Puntos oficiales de hidratación y primeros auxilios -->
       <div class="pt-2">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-ron-black mb-2.5">
-          5 Puntos Oficiales de Hidratación y Primeros Auxilios
-        </h3>
+        <div class="flex items-center justify-between mb-2.5">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-ron-black">
+            5 Puntos Oficiales de Hidratación y Primeros Auxilios
+          </h3>
+          <span class="text-[11px] font-mono font-bold text-solca-emerald">Ruta Oficial</span>
+        </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-          <div class="border border-ron-border rounded-xl p-3 bg-emerald-50/40">
-            <div class="text-[11px] font-mono font-bold text-solca-emerald">PUNTO 1 · ~KM 2</div>
+          <div class="border border-emerald-200 border-l-4 border-l-solca-emerald rounded-xl p-3 bg-emerald-50/70">
+            <div class="text-[11px] font-mono font-extrabold text-solca-emerald">PUNTO 1 · ~KM 2</div>
             <div class="text-xs font-bold text-ron-black mt-0.5">Primero de Mayo · Quinta Lucrecia</div>
           </div>
-          <div class="border border-ron-border rounded-xl p-3 bg-emerald-50/40">
-            <div class="text-[11px] font-mono font-bold text-solca-emerald">PUNTO 2 · ~KM 4</div>
+          <div class="border border-emerald-200 border-l-4 border-l-solca-emerald rounded-xl p-3 bg-emerald-50/70">
+            <div class="text-[11px] font-mono font-extrabold text-solca-emerald">PUNTO 2 · ~KM 4</div>
             <div class="text-xs font-bold text-ron-black mt-0.5">Av. Loja y Remigio Crespo</div>
           </div>
-          <div class="border border-ron-border rounded-xl p-3 bg-emerald-50/40">
-            <div class="text-[11px] font-mono font-bold text-solca-emerald">PUNTO 3 · ~KM 6</div>
+          <div class="border border-emerald-200 border-l-4 border-l-solca-emerald rounded-xl p-3 bg-emerald-50/70">
+            <div class="text-[11px] font-mono font-extrabold text-solca-emerald">PUNTO 3 · ~KM 6</div>
             <div class="text-xs font-bold text-ron-black mt-0.5">Luis Cordero y Calle Larga</div>
           </div>
-          <div class="border border-ron-border rounded-xl p-3 bg-emerald-50/40">
-            <div class="text-[11px] font-mono font-bold text-solca-emerald">PUNTO 4 · ~KM 8</div>
+          <div class="border border-emerald-200 border-l-4 border-l-solca-emerald rounded-xl p-3 bg-emerald-50/70">
+            <div class="text-[11px] font-mono font-extrabold text-solca-emerald">PUNTO 4 · ~KM 8</div>
             <div class="text-xs font-bold text-ron-black mt-0.5">Fray Vicente Solano · La Salle</div>
           </div>
-          <div class="border border-ron-border rounded-xl p-3 bg-emerald-50/40">
-            <div class="text-[11px] font-mono font-bold text-solca-emerald">PUNTO 5 · KM 10</div>
+          <div class="border border-emerald-200 border-l-4 border-l-solca-emerald rounded-xl p-3 bg-emerald-50/70">
+            <div class="text-[11px] font-mono font-extrabold text-solca-emerald">PUNTO 5 · KM 10</div>
             <div class="text-xs font-bold text-ron-black mt-0.5">Mall del Río (Meta)</div>
           </div>
         </div>
@@ -405,23 +442,25 @@
     </section>
 
     <!-- TABLA DE PARCIALES KILÓMETRO A KILÓMETRO -->
-    <section class="border border-ron-border rounded-2xl overflow-hidden bg-white">
-      <div class="px-5 py-4 border-b border-ron-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <section class="border border-slate-200/90 rounded-2xl overflow-hidden bg-white shadow-sm">
+      <div class="px-5 py-4 bg-ron-black text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <h2 class="text-base font-extrabold uppercase tracking-wide text-ron-black">
+          <h2 class="text-base font-extrabold uppercase tracking-wide text-white">
             Parciales por Kilómetro · Recorrido Oficial
           </h2>
-          <p class="text-xs text-ron-gray">
-            Toca una fila para ubicar ese kilómetro en el perfil altimétrico y en el mapa.
+          <p class="text-xs text-slate-300">
+            Toca una fila para ubicar ese kilómetro exacto en el perfil altimétrico y en el mapa.
           </p>
         </div>
-        <span class="text-xs font-mono text-ron-gray">10 tramos · 1 km</span>
+        <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-white/10 text-sky-300 border border-white/15 self-start sm:self-auto">
+          10 tramos · 1 km
+        </span>
       </div>
 
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="border-b border-ron-border bg-ron-soft text-[11px] font-bold uppercase tracking-wider text-ron-gray">
+            <tr class="border-b border-slate-200 bg-slate-100 text-[11px] font-extrabold uppercase tracking-wider text-ron-charcoal">
               <th class="py-3 px-4">Km</th>
               <th class="py-3 px-4">Referencia del Recorrido</th>
               <th class="py-3 px-4">Elevación (GPX)</th>
@@ -429,17 +468,17 @@
               <th class="py-3 px-4">Tiempo Acum.</th>
             </tr>
           </thead>
-          <tbody id="splits-tbody" class="divide-y divide-ron-border text-sm tabular-nums"></tbody>
+          <tbody id="splits-tbody" class="divide-y divide-slate-200 text-sm tabular-nums"></tbody>
         </table>
       </div>
     </section>
 
     <!-- NOTA FINAL -->
-    <section class="border border-ron-black rounded-2xl p-5 sm:p-6 bg-ron-soft">
-      <div class="text-xs font-extrabold uppercase tracking-widest text-ron-black mb-1.5">
+    <section class="rounded-2xl p-5 sm:p-6 bg-ron-black text-white shadow-md border-l-4 border-l-solca-magenta">
+      <div class="text-xs font-extrabold uppercase tracking-widest text-rose-400 mb-1.5">
         Nota Final del Coach
       </div>
-      <p class="text-sm sm:text-base font-medium text-ron-charcoal leading-relaxed">
+      <p class="text-sm sm:text-base font-medium text-slate-100 leading-relaxed">
         No probar nada nuevo. Desayuno como lo practicado 2 horas antes de la salida. Disfrutar con el mejor team, cada km es una historia.
       </p>
     </section>
@@ -447,13 +486,13 @@
   </main>
 
   <!-- PIE DE PÁGINA -->
-  <footer class="border-t border-ron-border py-8 mt-10 bg-white">
+  <footer class="border-t border-slate-200 py-8 mt-10 bg-white">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
       <div>
-        <div class="text-sm font-extrabold tracking-wide text-ron-black">RonClub · Team ZN2</div>
-        <div class="text-xs font-medium text-ron-gray mt-0.5">by coach Cristian Patiño</div>
+        <div class="text-sm font-black tracking-wide text-ron-black">RonClub · Team ZN2</div>
+        <div class="text-xs font-semibold text-ron-gray mt-0.5">by coach Cristian Patiño</div>
       </div>
-      <div class="text-xs font-mono text-ron-gray">
+      <div class="text-xs font-mono text-ron-muted">
         10K SOLCA Cuenca 2026 · Datos objetivos del circuito y track GPX
       </div>
     </div>
@@ -793,6 +832,34 @@
       return `${m}m ${String(s).padStart(2, "0")}s`;
     }
 
+    function getTrackLocationLabel(km) {
+      if (km <= 0.02) {
+        return "Salida Oficial · Mall del Río";
+      }
+      if (km >= 9.98) {
+        return "Km 10 · Mall del Río · Meta";
+      }
+      const targetKmNum = Math.min(10, Math.max(1, Math.ceil(km)));
+      const refText = KM_REFERENCES[targetKmNum - 1];
+      const distToMilestone = Math.abs(km - targetKmNum);
+      if (distToMilestone <= 0.03) {
+        return `Km ${targetKmNum} · ${refText}`;
+      }
+      return `Tramo Km ${targetKmNum} · Hacia ${refText}`;
+    }
+
+    function updateSliderVisualFill() {
+      const paceSlider = document.getElementById("pace-slider");
+      const pMin = Number(paceSlider.min);
+      const pMax = Number(paceSlider.max);
+      const pPct = ((state.paceSec - pMin) / (pMax - pMin)) * 100;
+      paceSlider.style.background = `linear-gradient(to right, #4338ca 0%, #4338ca ${pPct}%, #cbd5e1 ${pPct}%, #cbd5e1 100%)`;
+
+      const routeSlider = document.getElementById("track-scrub-slider");
+      const rPct = (state.scrubKm / 10) * 100;
+      routeSlider.style.background = `linear-gradient(to right, #e11d74 0%, #0284c7 ${rPct}%, #334155 ${rPct}%, #334155 100%)`;
+    }
+
     function computeKmSplits() {
       const rawFactors = STRATEGY_META[state.strategy].factors;
       const avgFactor = rawFactors.reduce((a, b) => a + b, 0) / rawFactors.length;
@@ -843,8 +910,8 @@
         const key = btn.dataset.strategy;
         const active = key === state.strategy;
         btn.className = active
-          ? "strategy-btn text-left p-3 rounded-xl border-2 border-ron-black bg-ron-soft transition cursor-pointer"
-          : "strategy-btn text-left p-3 rounded-xl border border-ron-border bg-white hover:bg-ron-soft/60 transition cursor-pointer";
+          ? "strategy-btn text-left p-3 rounded-xl border-2 border-ron-black bg-emerald-50/70 shadow-xs transition cursor-pointer"
+          : "strategy-btn text-left p-3 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-slate-100 transition cursor-pointer";
       });
       document.getElementById("strategy-summary").textContent = STRATEGY_META[state.strategy].desc;
     }
@@ -858,18 +925,21 @@
         cards = [
           {
             tag: "Pre-Carrera",
+            border: "border-l-solca-indigo",
             color: "text-solca-indigo",
             title: "1 Gel sin cafeína (10–15 min antes)",
             detail: "A ritmo rápido (<40 min), los depósitos de glucógeno cubren la distancia; un gel previo aporta energía inmediata sin sobrecarga digestiva."
           },
           {
             tag: "Durante (Km 5–6)",
+            border: "border-l-solca-emerald",
             color: "text-solca-emerald",
             title: "Agua en Puntos 2 o 3 (opcional)",
             detail: "Sorbo corto de agua en Av. Loja / Remigio Crespo o Luis Cordero y Calle Larga según sensación térmica."
           },
           {
             tag: "Cafeína",
+            border: "border-l-solca-cyan",
             color: "text-solca-cyan",
             title: "Opcional si ya la toleras en ritmos altos",
             detail: "En esfuerzos de ~35–40 min no es estrictamente necesaria; prioriza comodidad gastrointestinal."
@@ -879,18 +949,21 @@
         cards = [
           {
             tag: "Pre-Carrera",
+            border: "border-l-solca-indigo",
             color: "text-solca-indigo",
             title: "1 Gel base (15 min antes)",
             detail: "Llega con energía disponible tras tu desayuno practicado 2 horas antes."
           },
           {
             tag: "Durante (Km 5)",
+            border: "border-l-solca-magenta",
             color: "text-solca-magenta",
             title: "1 Gel (con cafeína si la usas)",
             detail: "Tómala cerca del Km 5 (subida de La Condamine / antes del Punto 3 en Calle Larga) acompañada de agua."
           },
           {
             tag: "Hidratación",
+            border: "border-l-solca-emerald",
             color: "text-solca-emerald",
             title: "Puntos 2, 3 y 4",
             detail: "Hidratación breve en los puestos oficiales de la ruta y cierre en Mall del Río."
@@ -900,18 +973,21 @@
         cards = [
           {
             tag: "Pre-Carrera",
+            border: "border-l-solca-indigo",
             color: "text-solca-indigo",
             title: "1 Gel sin cafeína (15 min antes)",
             detail: "Inicia con carga de carbohidratos fácil de asimilar antes de la salida."
           },
           {
             tag: "Durante (Km 4.5–5.5)",
+            border: "border-l-solca-magenta",
             color: "text-solca-magenta",
             title: "1 Gel con cafeína (~45–55 min)",
             detail: "Tómalo antes de la segunda mitad y del tramo de adoquín del Centro Histórico con agua del Punto 2 o 3."
           },
           {
             tag: "Hidratación",
+            border: "border-l-solca-emerald",
             color: "text-solca-emerald",
             title: "Agua en Puntos 1, 2, 3 y 4",
             detail: "Mantén sorbos regulares en cada puesto oficial para sostener el ritmo hasta Mall del Río."
@@ -923,8 +999,8 @@
       container.innerHTML = cards
         .map(
           c => `
-          <div class="border border-ron-border rounded-xl p-4 bg-ron-soft/50">
-            <div class="text-[11px] font-mono font-bold uppercase ${c.color}">${c.tag}</div>
+          <div class="border border-slate-200 border-l-4 ${c.border} rounded-xl p-4 bg-slate-50/80">
+            <div class="text-[11px] font-mono font-extrabold uppercase ${c.color}">${c.tag}</div>
             <div class="text-sm font-bold text-ron-black mt-1">${c.title}</div>
             <p class="text-xs text-ron-gray mt-1.5 leading-relaxed">${c.detail}</p>
           </div>
@@ -935,30 +1011,33 @@
 
     function renderSplitsTable(splits) {
       const tbody = document.getElementById("splits-tbody");
-      const activeKm = Math.min(10, Math.max(1, Math.ceil(state.scrubKm || 1)));
+      const activeKm = state.scrubKm <= 0 ? 1 : Math.min(10, Math.max(1, Math.ceil(state.scrubKm)));
 
       tbody.innerHTML = splits
-        .map(sp => {
+        .map((sp, i) => {
           const isCurrent = sp.km === activeKm;
+          const zebraClass = i % 2 === 1 ? "bg-slate-50/70" : "bg-white";
           const deltaLabel =
             sp.eleDelta >= 0
-              ? `<span class="text-solca-magenta font-mono text-xs ml-1">+${sp.eleDelta.toFixed(0)}m</span>`
-              : `<span class="text-solca-emerald font-mono text-xs ml-1">${sp.eleDelta.toFixed(0)}m</span>`;
+              ? `<span class="text-solca-magenta font-mono font-bold text-xs ml-1.5">+${sp.eleDelta.toFixed(0)}m</span>`
+              : `<span class="text-solca-emerald font-mono font-bold text-xs ml-1.5">${sp.eleDelta.toFixed(0)}m</span>`;
 
           return `
             <tr
               data-km="${sp.km}"
               class="split-row cursor-pointer transition ${
-                isCurrent ? "bg-sky-50/80 font-semibold" : "hover:bg-ron-soft/70"
+                isCurrent
+                  ? "bg-sky-100/90 font-semibold border-l-4 border-l-solca-magenta"
+                  : `${zebraClass} hover:bg-slate-100`
               }"
             >
-              <td class="py-3 px-4 font-mono font-bold text-ron-black">Km ${sp.km}</td>
+              <td class="py-3 px-4 font-mono font-extrabold text-ron-black">Km ${sp.km}</td>
               <td class="py-3 px-4 text-ron-charcoal">${sp.ref}</td>
               <td class="py-3 px-4 font-mono text-ron-charcoal">
                 ${sp.eleEnd.toFixed(0)} m ${deltaLabel}
               </td>
-              <td class="py-3 px-4 font-mono font-bold text-solca-indigo">${formatPace(sp.paceSec)} /km</td>
-              <td class="py-3 px-4 font-mono font-bold text-ron-black">${formatDurationHMS(sp.cumTime)}</td>
+              <td class="py-3 px-4 font-mono font-extrabold text-solca-indigo">${formatPace(sp.paceSec)} /km</td>
+              <td class="py-3 px-4 font-mono font-extrabold text-ron-black">${formatDurationHMS(sp.cumTime)}</td>
             </tr>
           `;
         })
@@ -972,6 +1051,28 @@
           renderAll();
         });
       });
+    }
+
+    function getMapProjection() {
+      const lats = TRACK.map(p => p.lat);
+      const lons = TRACK.map(p => p.lon);
+      const minLat = Math.min(...lats);
+      const maxLat = Math.max(...lats);
+      const minLon = Math.min(...lons);
+      const maxLon = Math.max(...lons);
+      const meanLat = (minLat + maxLat) / 2;
+      const cosLat = Math.cos((meanLat * Math.PI) / 180);
+
+      const mapW = 360;
+      const mapH = 220;
+      const mPad = 20;
+      const spanLat = maxLat - minLat || 0.001;
+      const spanLonAdj = (maxLon - minLon) * cosLat || 0.001;
+      const scale = Math.min((mapW - mPad * 2) / spanLonAdj, (mapH - mPad * 2) / spanLat);
+      const offsetX = (mapW - spanLonAdj * scale) / 2;
+      const offsetY = (mapH - spanLat * scale) / 2;
+
+      return { minLat, minLon, cosLat, scale, offsetX, offsetY, mapH };
     }
 
     function renderElevationAndMap(splits) {
@@ -996,8 +1097,8 @@
       for (let i = 0; i <= 3; i++) {
         const y = padTop + (i / 3) * plotH;
         const val = Math.round(maxEle - (i / 3) * (maxEle - minEle));
-        gridHtml += `<line x1="${padX}" y1="${y}" x2="${svgW - padX}" y2="${y}" stroke="#f1f5f9" stroke-width="1" />`;
-        gridHtml += `<text x="${padX + 4}" y="${y - 4}" fill="#9ca3af" font-size="10" font-family="JetBrains Mono, monospace">${val}m</text>`;
+        gridHtml += `<line x1="${padX}" y1="${y}" x2="${svgW - padX}" y2="${y}" stroke="#e2e8f0" stroke-width="1" />`;
+        gridHtml += `<text x="${padX + 4}" y="${y - 4}" fill="#64748b" font-size="10" font-weight="600" font-family="JetBrains Mono, monospace">${val}m</text>`;
       }
       gridEl.innerHTML = gridHtml;
 
@@ -1028,26 +1129,11 @@
       document.getElementById("ele-cursor-dot").setAttribute("cx", cx.toFixed(1));
       document.getElementById("ele-cursor-dot").setAttribute("cy", cy.toFixed(1));
 
-      // Mapa SVG escalado desde lat/lon reales del GPX
-      const lats = TRACK.map(p => p.lat);
-      const lons = TRACK.map(p => p.lon);
-      const minLat = Math.min(...lats);
-      const maxLat = Math.max(...lats);
-      const minLon = Math.min(...lons);
-      const maxLon = Math.max(...lons);
-
-      const mapW = 360;
-      const mapH = 220;
-      const mPad = 18;
-      const spanLat = maxLat - minLat || 0.001;
-      const spanLon = maxLon - minLon || 0.001;
-      const scale = Math.min((mapW - mPad * 2) / spanLon, (mapH - mPad * 2) / spanLat);
-      const offsetX = (mapW - spanLon * scale) / 2;
-      const offsetY = (mapH - spanLat * scale) / 2;
-
+      // Mapa SVG escalado proporcionalmente desde lat/lon reales del GPX
+      const proj = getMapProjection();
       const toMapPt = (lat, lon) => [
-        offsetX + (lon - minLon) * scale,
-        mapH - (offsetY + (lat - minLat) * scale)
+        proj.offsetX + (lon - proj.minLon) * proj.cosLat * proj.scale,
+        proj.mapH - (proj.offsetY + (lat - proj.minLat) * proj.scale)
       ];
 
       const allMapCoords = TRACK.map(p => toMapPt(p.lat, p.lon));
@@ -1065,8 +1151,8 @@
       const startPt = allMapCoords[0];
       const endPt = allMapCoords[allMapCoords.length - 1];
       document.getElementById("map-checkpoints").innerHTML = `
-        <circle cx="${startPt[0].toFixed(1)}" cy="${startPt[1].toFixed(1)}" r="5" fill="#059669" stroke="#ffffff" stroke-width="1.5" />
-        <circle cx="${endPt[0].toFixed(1)}" cy="${endPt[1].toFixed(1)}" r="5" fill="#111111" stroke="#ffffff" stroke-width="1.5" />
+        <circle cx="${startPt[0].toFixed(1)}" cy="${startPt[1].toFixed(1)}" r="5.5" fill="#059669" stroke="#ffffff" stroke-width="1.5" />
+        <circle cx="${endPt[0].toFixed(1)}" cy="${endPt[1].toFixed(1)}" r="5.5" fill="#f8fafc" stroke="#111111" stroke-width="1.5" />
       `;
 
       const runnerDot = document.getElementById("map-runner-dot");
@@ -1076,17 +1162,17 @@
       // Lectura en vivo
       const curPace = getPaceAtKm(curSample.km, splits);
       const curTime = getCumulativeTimeAtKm(curSample.km, splits);
-      const refIdx = Math.min(9, Math.max(0, Math.floor(Math.min(9.99, curSample.km))));
 
       document.getElementById("pt-km").textContent = `KM ${curSample.km.toFixed(2)}`;
       document.getElementById("pt-ele").textContent = `${curSample.ele.toFixed(0)} m`;
       document.getElementById("pt-pace").textContent = `${formatPace(curPace)} /km`;
       document.getElementById("pt-time").textContent = formatDurationHMS(curTime);
-      document.getElementById("pt-sector-label").textContent = `Km ${refIdx + 1}: ${KM_REFERENCES[refIdx]}`;
+      document.getElementById("pt-sector-label").textContent = getTrackLocationLabel(curSample.km);
     }
 
     function renderAll() {
       document.getElementById("pace-display").textContent = formatPace(state.paceSec);
+      updateSliderVisualFill();
       renderStrategyButtons();
       const splits = computeKmSplits();
       const totalSec = splits[splits.length - 1].cumTime;
@@ -1146,22 +1232,12 @@
       const mx = ((e.clientX - rect.left) / rect.width) * 360;
       const my = ((e.clientY - rect.top) / rect.height) * 220;
 
-      const lats = TRACK.map(p => p.lat);
-      const lons = TRACK.map(p => p.lon);
-      const minLat = Math.min(...lats);
-      const maxLat = Math.max(...lats);
-      const minLon = Math.min(...lons);
-      const maxLon = Math.max(...lons);
-      const mPad = 18;
-      const scale = Math.min((360 - mPad * 2) / (maxLon - minLon || 0.001), (220 - mPad * 2) / (maxLat - minLat || 0.001));
-      const offsetX = (360 - (maxLon - minLon) * scale) / 2;
-      const offsetY = (220 - (maxLat - minLat) * scale) / 2;
-
+      const proj = getMapProjection();
       let bestKm = state.scrubKm;
       let bestDist = Infinity;
       TRACK.forEach(p => {
-        const px = offsetX + (p.lon - minLon) * scale;
-        const py = 220 - (offsetY + (p.lat - minLat) * scale);
+        const px = proj.offsetX + (p.lon - proj.minLon) * proj.cosLat * proj.scale;
+        const py = proj.mapH - (proj.offsetY + (p.lat - proj.minLat) * proj.scale);
         const d = Math.hypot(px - mx, py - my);
         if (d < bestDist) {
           bestDist = d;
