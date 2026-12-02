@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Válida Nacional de Triatlón · Estrategia ZN2 · RonClub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ron: {
+              black: '#111111',
+              charcoal: '#1f2937',
+              gray: '#6b7280',
+              border: '#e5e7eb',
+              soft: '#f9fafb'
+            },
+            solca: {
+              magenta: '#e11d74',
+              cyan: '#0284c7',
+              amber: '#d97706',
+              emerald: '#059669',
+              indigo: '#4338ca'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
+    body { font-family: 'Inter', system-ui, sans-serif; background-color: #ffffff; color: #111111; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    input[type="range"].ron-slider {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 6px;
+      background: #e5e7eb; border-radius: 999px; outline: none;
+    }
+    input[type="range"].ron-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%;
+      background: #111111; border: 3px solid #ffffff;
+      box-shadow: 0 0 0 1px #111111, 0 2px 6px rgba(0,0,0,0.18); cursor: pointer;
+    }
+    input[type="range"].route-slider {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 5px;
+      background: #e5e7eb; border-radius: 999px; outline: none;
+    }
+    input[type="range"].route-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%;
+      background: #e11d74; border: 2.5px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.25); cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-white text-ron-black antialiased selection:bg-black selection:text-white">
+
+  <!-- ENCABEZADO OFICIAL RONCLUB -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-ron-border">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="#" class="flex items-center shrink-0" aria-label="RonClub">
+          <img
+            src="Logo principal_negro@4x - copia.png"
+            alt="RonClub"
+            class="h-7 w-auto object-contain"
+            onerror="this.classList.add('hidden'); document.getElementById('ron-svg-fallback').classList.remove('hidden');"
+          />
+          <svg id="ron-svg-fallback" class="hidden h-7 w-auto" viewBox="0 0 520 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="0" y="92" fill="#111111" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="96" letter-spacing="-3">R</text>
+            <path d="M138 22C112 22 92 42 92 68C92 94 112 114 138 114C164 114 184 94 184 68C184 42 164 22 138 22Z" stroke="#111111" stroke-width="14"/>
+            <polygon points="138,50 121,76 155,76" fill="#111111"/>
+            <text x="190" y="92" fill="#111111" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="96" letter-spacing="-3">nClub.</text>
+          </svg>
+        </a>
+        <span class="h-5 w-px bg-ron-border hidden sm:inline-block"></span>
+        <span class="text-xs font-semibold tracking-widest uppercase text-ron-gray hidden sm:inline-block truncate">
+          Team ZN2 · Calculadora de Estrategia
+        </span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded border border-ron-border text-ron-charcoal bg-ron-soft">
+          Válida_10K
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+    <!-- RESUMEN DEL CIRCUITO -->
+    <section class="border-b border-ron-border pb-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-ron-gray mb-1">Salinas, Ecuador · Track GPX Oficial</p>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ron-black">Estrategia de Carrera · Válida Nacional de Triatlón</h1>
+        </div>
+        <p class="text-xs text-ron-gray font-mono">Circuito costero 2 vueltas · Av. Malecón / Chipipe (0 % tráfico)</p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+        <div class="border border-ron-border rounded-xl p-3.5 bg-ron-soft/60">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-ron-gray">Distancia</div>
+          <div id="kpi-distance" class="text-xl font-extrabold text-solca-indigo tabular-nums mt-0.5">10.0 km</div>
+          <div class="text-[11px] text-ron-gray font-mono mt-0.5">GPX base: 9.45 km</div>
+        </div>
+        <div class="border border-ron-border rounded-xl p-3.5 bg-ron-soft/60">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-ron-gray">Desnivel D+</div>
+          <div id="kpi-gain" class="text-xl font-extrabold text-solca-magenta tabular-nums mt-0.5">74 m</div>
+          <div id="kpi-elev-range" class="text-[11px] text-ron-gray font-mono mt-0.5">Cotas: 6 m – 23 m</div>
+        </div>
+        <div class="border border-ron-border rounded-xl p-3.5 bg-ron-soft/60">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-ron-gray">Terreno</div>
+          <div class="text-sm font-bold text-solca-cyan tabular-nums mt-1">100 % Asfalto</div>
+          <div class="text-[11px] text-ron-gray mt-0.5">0 % sin pavimentar · Malecón</div>
+        </div>
+        <div class="border border-ron-border rounded-xl p-3.5 bg-ron-soft/60">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-ron-gray">Hidratación / Auxilios</div>
+          <div class="text-xl font-extrabold text-solca-emerald tabular-nums mt-0.5">No indica</div>
+          <div class="text-[11px] text-ron-gray mt-0.5">Sin puestos confirmados en ruta</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACE META Y ESTRATEGIA -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-6 border border-ron-border rounded-2xl p-5 sm:p-6 bg-white">
+        <div class="flex items-center justify-between mb-2">
+          <label for="pace-slider" class="text-xs font-bold uppercase tracking-wider text-ron-black">1. Pace Meta (min/km)</label>
+          <span class="text-xs font-mono text-ron-gray">Rango: 3:30 – 6:30</span>
+        </div>
+        <div class="flex items-baseline justify-between my-3">
+          <div>
+            <span id="pace-display" class="text-4xl font-black text-solca-indigo tabular-nums">5:00</span>
+            <span class="text-sm font-semibold text-ron-gray ml-1">/km</span>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] uppercase tracking-wider text-ron-gray font-semibold">Tiempo Estimado</div>
+            <div id="total-time-display" class="text-2xl font-extrabold text-solca-magenta tabular-nums">00:50:00</div>
+          </div>
+        </div>
+        <input id="pace-slider" type="range" min="210" max="390" step="5" value="300" class="ron-slider mt-2" />
+        <div class="flex justify-between text-[11px] font-mono text-ron-gray mt-2">
+          <span>3:30 /km</span><span>5:00 /km</span><span>6:30 /km</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 border border-ron-border rounded-2xl p-5 sm:p-6 bg-white flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-ron-black">2. Estrategia de Carrera</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-solca-emerald border border-emerald-200">Progresiva recomendada</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="strategy-buttons">
+            <button type="button" data-strategy="progressive" class="strategy-btn text-left p-3 rounded-xl border transition cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wide">Progresiva</span>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-solca-emerald text-white">TOP</span>
+              </div>
+              <p class="text-[11px] text-ron-gray mt-1 leading-snug">Inicio controlado, adapta pendientes y cierra fuerte.</p>
+            </button>
+            <button type="button" data-strategy="constant" class="strategy-btn text-left p-3 rounded-xl border transition cursor-pointer">
+              <div class="text-xs font-extrabold uppercase tracking-wide">Constante</div>
+              <p class="text-[11px] text-ron-gray mt-1 leading-snug">Ritmo base estable con leve compensación por cota.</p>
+            </button>
+            <button type="button" data-strategy="aggressive" class="strategy-btn text-left p-3 rounded-xl border transition cursor-pointer">
+              <div class="text-xs font-extrabold uppercase tracking-wide">Agresiva</div>
+              <p class="text-[11px] text-ron-gray mt-1 leading-snug">Salida viva y ataque en bajadas/tramos favorables.</p>
+            </button>
+          </div>
+        </div>
+        <p id="strategy-summary" class="text-xs text-ron-charcoal bg-ron-soft border border-ron-border rounded-lg p-3 mt-4"></p>
+      </div>
+    </section>
+
+    <!-- NUTRICIÓN DINÁMICA -->
+    <section class="border border-ron-border rounded-2xl p-5 sm:p-6 bg-white">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-base font-extrabold uppercase tracking-wide text-ron-black">Protocolo Integral de Nutrición e Hidratación · Triatlón Olímpico</h2>
+          <p class="text-xs text-ron-gray">Plan completo para 1,500 m Natación + 40 km Ciclismo + 10 km Atletismo (tramo final dinámico según ritmo meta).</p>
+        </div>
+        <span id="fuel-duration-badge" class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-amber-50 text-solca-amber border border-amber-200 self-start sm:self-auto">10K Est.: 50m 00s</span>
+      </div>
+      <div id="fuel-cards" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- ALTIMETRÍA CONTINUA + MAPA GPX SINCRONIZADO -->
+    <section class="border border-ron-border rounded-2xl p-5 sm:p-6 bg-white space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-extrabold uppercase tracking-wide text-ron-black">Altimetría Continua y Mapa del Recorrido (GPX)</h2>
+          <p class="text-xs text-ron-gray">Desliza el cursor, toca el gráfico o mueve el control continuo para recorrer toda la ruta.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-mono bg-ron-soft border border-ron-border rounded-xl px-3.5 py-2 tabular-nums">
+          <span class="font-bold text-solca-magenta" id="pt-km">KM 0.00</span>
+          <span class="text-ron-gray">|</span>
+          <span class="font-bold text-solca-cyan" id="pt-ele">7 m</span>
+          <span class="text-ron-gray">|</span>
+          <span class="font-bold text-solca-indigo" id="pt-pace">5:00 /km</span>
+          <span class="text-ron-gray">|</span>
+          <span class="font-bold text-ron-black" id="pt-time">00:00:00</span>
+        </div>
+      </div>
+
+      <div class="bg-ron-soft border border-ron-border rounded-xl p-3.5">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span class="font-bold text-ron-black">Recorrer track continuo (0.00 – 10.00 km)</span>
+          <span id="pt-sector-label" class="font-semibold text-solca-cyan">Salida Oficial · Av. Malecón</span>
+        </div>
+        <input id="track-scrub-slider" type="range" min="0" max="1000" step="5" value="0" class="route-slider" />
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="lg:col-span-7 border border-ron-border rounded-xl p-4 bg-white flex flex-col justify-between">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-ron-gray mb-2">
+            <span>PERFIL ALTIMÉTRICO (m s. n. m.)</span>
+            <span class="text-solca-cyan font-mono">Toca o arrastra en el gráfico</span>
+          </div>
+          <div class="relative w-full h-56 select-none">
+            <svg id="elevation-svg" viewBox="0 0 700 220" class="w-full h-full overflow-visible cursor-crosshair">
+              <defs>
+                <linearGradient id="eleAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0284c7" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#0284c7" stop-opacity="0.02" />
+                </linearGradient>
+              </defs>
+              <g id="ele-grid"></g>
+              <path id="ele-area" fill="url(#eleAreaGrad)"></path>
+              <path id="ele-line" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linejoin="round"></path>
+              <line id="ele-cursor-line" x1="12" y1="12" x2="12" y2="192" stroke="#e11d74" stroke-width="1.5" stroke-dasharray="4 3"></line>
+              <circle id="ele-cursor-dot" cx="12" cy="100" r="6" fill="#e11d74" stroke="#ffffff" stroke-width="2"></circle>
+            </svg>
+          </div>
+          <div id="ele-x-axis" class="flex justify-between text-[11px] font-mono text-ron-gray mt-2 pt-2 border-t border-ron-border/60"></div>
+        </div>
+
+        <div class="lg:col-span-5 border border-ron-border rounded-xl p-4 bg-white flex flex-col justify-between">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-ron-gray mb-2">
+            <span>TRAZADO DEL CIRCUITO (LAT / LON)</span>
+            <span class="text-solca-magenta font-mono">Válida_10K</span>
+          </div>
+          <div class="relative w-full h-56 flex items-center justify-center bg-ron-soft/50 rounded-lg border border-ron-border/70 p-2 select-none">
+            <svg id="map-svg" viewBox="0 0 360 220" class="w-full h-full cursor-pointer">
+              <polyline id="map-route-base" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              <polyline id="map-route-done" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              <g id="map-checkpoints"></g>
+              <circle id="map-runner-dot" cx="180" cy="110" r="7" fill="#e11d74" stroke="#ffffff" stroke-width="2.5"></circle>
+            </svg>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-ron-gray mt-2 pt-2 border-t border-ron-border/60">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-solca-emerald inline-block"></span> Salida / Retornos / Meta</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-solca-magenta inline-block"></span> Posición actual</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Puntos oficiales de hidratación -->
+      <div class="pt-2">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-ron-black mb-2.5">Puntos Oficiales de Hidratación y Primeros Auxilios</h3>
+        <div id="hydration-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- TABLA DE PARCIALES -->
+    <section class="border border-ron-border rounded-2xl overflow-hidden bg-white">
+      <div class="px-5 py-4 border-b border-ron-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-extrabold uppercase tracking-wide text-ron-black">Parciales por Kilómetro · Recorrido Oficial</h2>
+          <p class="text-xs text-ron-gray">Toca una fila para ubicar ese kilómetro en el perfil altimétrico y en el mapa.</p>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-ron-border bg-ron-soft text-[11px] font-bold uppercase tracking-wider text-ron-gray">
+              <th class="py-3 px-4">Km</th>
+              <th class="py-3 px-4">Referencia del Recorrido</th>
+              <th class="py-3 px-4">Elevación (GPX)</th>
+              <th class="py-3 px-4">Pace Tramo</th>
+              <th class="py-3 px-4">Tiempo Acum.</th>
+            </tr>
+          </thead>
+          <tbody id="splits-tbody" class="divide-y divide-ron-border text-sm tabular-nums"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- NOTA FINAL -->
+    <section class="border border-ron-black rounded-2xl p-5 sm:p-6 bg-ron-soft">
+      <div class="text-xs font-extrabold uppercase tracking-widest text-ron-black mb-1.5">Nota Final del Coach</div>
+      <p class="text-sm sm:text-base font-medium text-ron-charcoal leading-relaxed">
+        No probar nada nuevo. Desayuno como lo practicado 2 horas antes de la salida. Disfrutar con el mejor team, cada km es una historia.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-ron-border py-8 mt-10 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <div>
+        <div class="text-sm font-extrabold tracking-wide text-ron-black">RonClub · Team ZN2</div>
+        <div class="text-xs font-medium text-ron-gray mt-0.5">by coach Cristian Patiño</div>
+      </div>
+      <div class="text-xs font-mono text-ron-gray">Válida Nacional de Triatlón · Datos objetivos y track GPX</div>
+    </div>
+  </footer>
+
+  <script>
+    const TOTAL_DISTANCE_KM = 10.0;
+    const GPX_RAW = [[-2.200445,-80.979501,6.6],[-2.200368,-80.97964,6.6],[-2.200295,-80.979792,6.4],[-2.200213,-80.979922,7.0],[-2.200135,-80.980066,7.0],[-2.200073,-80.980212,7.0],[-2.199998,-80.980349,7.2],[-2.19992,-80.980491,7.0],[-2.199849,-80.980641,7.2],[-2.199765,-80.980785,7.2],[-2.199697,-80.980925,7.4],[-2.199625,-80.981063,7.4],[-2.199556,-80.981199,7.4],[-2.19948,-80.981335,7.4],[-2.199404,-80.981468,7.4],[-2.199328,-80.981612,7.2],[-2.199257,-80.981749,7.2],[-2.199183,-80.98189,7.4],[-2.199115,-80.982034,7.2],[-2.199049,-80.982179,7.2],[-2.19898,-80.982322,7.2],[-2.198905,-80.98246,7.0],[-2.198838,-80.982598,6.6],[-2.198764,-80.98273,6.6],[-2.198693,-80.982863,6.6],[-2.198621,-80.983004,6.6],[-2.198558,-80.983144,6.4],[-2.198501,-80.983285,6.2],[-2.198425,-80.983426,6.2],[-2.198356,-80.983562,6.4],[-2.198285,-80.983701,6.4],[-2.198215,-80.983842,6.2],[-2.198137,-80.983978,6.4],[-2.198063,-80.984122,6.4],[-2.19799,-80.984255,6.6],[-2.197916,-80.984394,6.6],[-2.197834,-80.984524,6.6],[-2.197754,-80.984658,6.6],[-2.197693,-80.984801,6.4],[-2.197631,-80.984945,6.4],[-2.197577,-80.985098,6.4],[-2.197521,-80.985243,6.6],[-2.197466,-80.985387,6.4],[-2.197406,-80.985526,6.6],[-2.197353,-80.985676,6.4],[-2.197301,-80.985821,6.4],[-2.197241,-80.985966,6.6],[-2.19718,-80.986105,6.8],[-2.197117,-80.986254,6.6],[-2.197026,-80.986383,6.8],[-2.196949,-80.986514,6.8],[-2.196881,-80.986652,6.8],[-2.196802,-80.986783,6.8],[-2.196726,-80.98692,7.0],[-2.196657,-80.987044,7.0],[-2.196587,-80.987172,6.8],[-2.196514,-80.987292,7.2],[-2.196447,-80.987423,7.2],[-2.196376,-80.987554,7.4],[-2.196298,-80.987693,7.4],[-2.196225,-80.98783,7.4],[-2.196157,-80.987972,7.6],[-2.196079,-80.988108,7.6],[-2.195996,-80.988254,7.6],[-2.19592,-80.988395,7.8],[-2.195841,-80.988533,7.8],[-2.195766,-80.988667,7.8],[-2.195692,-80.988805,8.0],[-2.195613,-80.988932,8.0],[-2.19553,-80.989073,8.2],[-2.195461,-80.989207,8.2],[-2.19538,-80.989338,8.4],[-2.195307,-80.989468,8.6],[-2.195238,-80.989602,8.6],[-2.195158,-80.98974,8.6],[-2.195079,-80.989872,8.6],[-2.195001,-80.99001,8.6],[-2.194926,-80.99014,8.8],[-2.19485,-80.990271,8.6],[-2.194771,-80.990414,8.8],[-2.194699,-80.990558,8.8],[-2.194617,-80.990691,8.8],[-2.194544,-80.990824,8.8],[-2.194471,-80.99095,8.8],[-2.194394,-80.991078,9.0],[-2.194314,-80.991212,9.0],[-2.194239,-80.991346,9.2],[-2.194165,-80.991476,9.4],[-2.194091,-80.991616,9.4],[-2.194015,-80.991747,9.6],[-2.193931,-80.991873,9.8],[-2.193853,-80.992011,9.8],[-2.193781,-80.992141,10.0],[-2.193694,-80.992261,10.2],[-2.193629,-80.99239,10.4],[-2.193569,-80.992512,10.6],[-2.193507,-80.992633,10.6],[-2.193433,-80.992763,10.8],[-2.193363,-80.992887,10.8],[-2.193293,-80.993015,10.8],[-2.193228,-80.993139,11.2],[-2.193153,-80.993267,11.4],[-2.193077,-80.993404,11.4],[-2.193009,-80.993543,11.4],[-2.192943,-80.993676,11.8],[-2.192867,-80.993796,11.8],[-2.192798,-80.993928,12.0],[-2.192734,-80.994057,12.2],[-2.192665,-80.994185,12.4],[-2.192593,-80.994307,12.4],[-2.192513,-80.994429,12.6],[-2.192438,-80.994552,12.6],[-2.192366,-80.994678,12.8],[-2.192297,-80.994805,12.8],[-2.192228,-80.994928,13.0],[-2.192159,-80.995056,13.2],[-2.192088,-80.995186,13.6],[-2.192012,-80.995309,13.6],[-2.19194,-80.995444,13.6],[-2.191859,-80.995566,14.2],[-2.191786,-80.995699,14.4],[-2.191711,-80.99583,14.4],[-2.191641,-80.995961,14.6],[-2.191567,-80.996084,14.8],[-2.191496,-80.996213,14.6],[-2.191422,-80.996335,14.8],[-2.191347,-80.996462,15.0],[-2.19128,-80.996591,15.2],[-2.191201,-80.996719,15.8],[-2.191129,-80.996828,16.4],[-2.191067,-80.996945,16.6],[-2.190997,-80.997059,17.0],[-2.190925,-80.997191,17.4],[-2.190858,-80.997304,17.8],[-2.190788,-80.997421,18.4],[-2.190719,-80.99754,19.2],[-2.190656,-80.997667,19.6],[-2.190624,-80.997704,19.8],[-2.190606,-80.997653,20.0],[-2.190681,-80.997535,20.2],[-2.190759,-80.997403,19.6],[-2.190832,-80.997272,19.0],[-2.190903,-80.997141,18.2],[-2.190983,-80.99701,17.6],[-2.191056,-80.996883,16.8],[-2.191135,-80.99675,16.6],[-2.191222,-80.996618,16.2],[-2.191295,-80.996482,15.8],[-2.191372,-80.996344,15.6],[-2.191449,-80.99621,15.6],[-2.191532,-80.99608,15.2],[-2.191609,-80.995944,15.0],[-2.19169,-80.995809,14.8],[-2.191768,-80.995681,14.6],[-2.191845,-80.995537,14.2],[-2.191918,-80.995406,14.0],[-2.192003,-80.99526,13.8],[-2.192078,-80.995132,13.8],[-2.192167,-80.995,13.4],[-2.19224,-80.994862,13.2],[-2.192318,-80.994717,12.8],[-2.192393,-80.994577,12.6],[-2.192466,-80.994436,12.4],[-2.192543,-80.994295,12.2],[-2.19262,-80.994164,12.2],[-2.192703,-80.994026,12.0],[-2.192787,-80.993897,11.8],[-2.192864,-80.993758,11.6],[-2.192938,-80.993617,11.4],[-2.193017,-80.993484,11.4],[-2.193084,-80.993359,11.2],[-2.19316,-80.993215,11.0],[-2.193237,-80.993081,10.8],[-2.193308,-80.992949,10.6],[-2.193386,-80.992823,10.6],[-2.193463,-80.992693,10.2],[-2.193544,-80.992557,10.0],[-2.193609,-80.992435,9.8],[-2.193673,-80.992311,9.4],[-2.193748,-80.992184,9.6],[-2.193816,-80.992067,9.6],[-2.193879,-80.991949,9.2],[-2.193955,-80.991822,9.0],[-2.194024,-80.991697,8.8],[-2.194084,-80.991572,8.8],[-2.19416,-80.991451,8.8],[-2.194227,-80.99133,8.6],[-2.194301,-80.991207,8.6],[-2.19437,-80.991089,8.6],[-2.194442,-80.990954,8.4],[-2.194505,-80.990834,8.2],[-2.194572,-80.990707,8.2],[-2.194653,-80.990585,8.0],[-2.194724,-80.990463,8.0],[-2.194797,-80.990336,7.8],[-2.194861,-80.990207,7.8],[-2.194935,-80.990081,7.8],[-2.195005,-80.989963,8.0],[-2.195076,-80.989838,7.8],[-2.195146,-80.989704,8.0],[-2.195214,-80.989579,8.0],[-2.195288,-80.989455,8.0],[-2.195358,-80.989334,7.8],[-2.195428,-80.989209,7.6],[-2.195507,-80.989084,7.2],[-2.195577,-80.988959,7.4],[-2.195642,-80.98883,7.2],[-2.195716,-80.988698,7.0],[-2.195782,-80.988576,7.2],[-2.19587,-80.988447,7.0],[-2.195942,-80.988316,7.2],[-2.196009,-80.988181,7.4],[-2.196074,-80.988056,7.2],[-2.196144,-80.987932,7.0],[-2.196218,-80.987807,6.8],[-2.196298,-80.987682,7.0],[-2.196364,-80.987558,7.0],[-2.196433,-80.987438,6.4],[-2.196504,-80.987309,6.6],[-2.196576,-80.987181,6.6],[-2.196649,-80.98705,6.2],[-2.196714,-80.986929,6.4],[-2.196788,-80.986801,6.2],[-2.19686,-80.986672,6.4],[-2.19693,-80.986548,6.6],[-2.196999,-80.986428,6.2],[-2.197072,-80.986305,6.0],[-2.197145,-80.986172,6.0],[-2.197201,-80.986047,6.2],[-2.197251,-80.985916,6.0],[-2.197306,-80.985783,6.0],[-2.197353,-80.985642,6.0],[-2.197401,-80.985509,6.0],[-2.197448,-80.985381,6.0],[-2.197503,-80.985256,5.8],[-2.197548,-80.985121,6.2],[-2.197605,-80.984988,6.0],[-2.19766,-80.984852,6.0],[-2.197701,-80.984729,6.2],[-2.19777,-80.984596,6.4],[-2.197829,-80.984465,6.4],[-2.197879,-80.984339,6.8],[-2.197927,-80.98421,6.8],[-2.197988,-80.984066,6.8],[-2.198068,-80.983939,6.8],[-2.198157,-80.983832,6.2],[-2.198224,-80.983714,6.8],[-2.198278,-80.983591,6.8],[-2.198322,-80.983466,6.8],[-2.1984,-80.983351,7.0],[-2.198469,-80.983225,6.4],[-2.198535,-80.983092,7.0],[-2.198591,-80.982969,7.2],[-2.198656,-80.982846,7.2],[-2.19873,-80.982732,6.8],[-2.198787,-80.98261,7.2],[-2.198849,-80.982474,7.6],[-2.198904,-80.982366,7.8],[-2.198933,-80.982314,8.0],[-2.198961,-80.982266,8.2],[-2.199001,-80.982212,8.0],[-2.199037,-80.982119,8.2],[-2.199093,-80.981994,8.4],[-2.199148,-80.981889,8.6],[-2.199205,-80.981773,8.8],[-2.19927,-80.98167,8.8],[-2.199339,-80.981567,8.4],[-2.199388,-80.98147,8.8],[-2.199447,-80.981344,9.0],[-2.199508,-80.981222,9.0],[-2.199571,-80.9811,9.0],[-2.199629,-80.980981,8.8],[-2.199686,-80.980861,9.0],[-2.199762,-80.980738,9.0],[-2.19983,-80.98061,9.0],[-2.199892,-80.980489,8.6],[-2.199949,-80.980364,8.6],[-2.200012,-80.980233,9.0],[-2.200079,-80.980092,8.8],[-2.200145,-80.979957,9.0],[-2.200213,-80.97984,8.4],[-2.200281,-80.979707,8.6],[-2.200348,-80.979568,9.0],[-2.200414,-80.97944,8.8],[-2.200494,-80.979316,9.0],[-2.20056,-80.979183,8.8],[-2.200627,-80.979064,8.8],[-2.200686,-80.978932,8.6],[-2.200754,-80.978795,8.6],[-2.200815,-80.9787,8.6],[-2.200822,-80.978716,8.6],[-2.200775,-80.978862,8.4],[-2.200719,-80.979005,8.6],[-2.200662,-80.979135,8.6],[-2.200595,-80.979253,8.8],[-2.200529,-80.979356,8.8],[-2.200462,-80.979465,9.0],[-2.200389,-80.979587,9.0],[-2.200328,-80.97972,9.0],[-2.200263,-80.979845,9.2],[-2.200193,-80.979971,9.4],[-2.200134,-80.980102,9.0],[-2.200073,-80.980232,9.2],[-2.200006,-80.980368,9.6],[-2.199936,-80.980496,9.8],[-2.199872,-80.980613,9.8],[-2.199806,-80.980739,9.8],[-2.199741,-80.980868,9.8],[-2.199677,-80.981008,10.0],[-2.199627,-80.98113,10.0],[-2.199564,-80.981255,10.0],[-2.199491,-80.981376,9.8],[-2.199428,-80.981498,9.6],[-2.19936,-80.981635,10.2],[-2.199282,-80.981756,10.2],[-2.199222,-80.981876,9.8],[-2.199177,-80.982002,9.8],[-2.199105,-80.982123,9.8],[-2.199038,-80.982242,10.2],[-2.198974,-80.982348,9.6],[-2.198924,-80.982447,9.2],[-2.198864,-80.982565,9.2],[-2.198813,-80.982682,9.2],[-2.198771,-80.982791,9.4],[-2.19872,-80.982909,9.2],[-2.198661,-80.983031,8.6],[-2.198605,-80.983152,8.6],[-2.198554,-80.983269,8.6],[-2.19849,-80.983385,9.0],[-2.198425,-80.983504,8.6],[-2.198365,-80.983634,8.6],[-2.198295,-80.983767,8.8],[-2.198233,-80.983898,8.8],[-2.198161,-80.984019,9.2],[-2.198094,-80.984146,9.0],[-2.198021,-80.984279,9.0],[-2.197953,-80.984409,9.0],[-2.197883,-80.984526,9.4],[-2.197801,-80.984639,9.2],[-2.197742,-80.984768,8.8],[-2.197705,-80.984883,8.8],[-2.197652,-80.985009,9.0],[-2.197605,-80.985143,8.8],[-2.197559,-80.985274,8.8],[-2.197507,-80.98539,8.8],[-2.197454,-80.98551,9.0],[-2.197402,-80.985642,8.8],[-2.197357,-80.985777,9.0],[-2.197305,-80.985903,9.0],[-2.197251,-80.986027,9.0],[-2.197194,-80.986157,8.8],[-2.197137,-80.986282,9.0],[-2.197072,-80.986405,9.0],[-2.197003,-80.986528,9.0],[-2.196934,-80.986649,9.0],[-2.196866,-80.986765,9.0],[-2.196797,-80.986889,9.2],[-2.196729,-80.98701,9.2],[-2.196673,-80.987118,9.0],[-2.196606,-80.987234,9.2],[-2.196539,-80.987357,9.4],[-2.196467,-80.987463,9.2],[-2.196393,-80.987576,9.4],[-2.196324,-80.987686,9.6],[-2.196269,-80.987811,9.4],[-2.196212,-80.987915,9.4],[-2.196138,-80.988023,9.6],[-2.196081,-80.988141,9.6],[-2.196016,-80.98826,9.8],[-2.195967,-80.988379,9.4],[-2.195891,-80.988499,9.4],[-2.195822,-80.988616,9.6],[-2.195752,-80.988737,9.6],[-2.19568,-80.988838,9.6],[-2.195622,-80.988957,9.8],[-2.195558,-80.989074,9.8],[-2.195488,-80.98918,10.2],[-2.195426,-80.989287,10.2],[-2.195369,-80.989373,10.8],[-2.195307,-80.989469,10.6],[-2.195248,-80.989583,10.4],[-2.195194,-80.989687,10.2],[-2.195141,-80.989795,10.4],[-2.195079,-80.989907,10.4],[-2.195025,-80.99001,10.4],[-2.194963,-80.990113,10.4],[-2.194893,-80.990229,10.6],[-2.194834,-80.990337,10.4],[-2.194783,-80.990448,10.6],[-2.19471,-80.990565,10.6],[-2.194643,-80.990675,11.0],[-2.194579,-80.990786,10.8],[-2.194517,-80.990898,11.2],[-2.194446,-80.991014,11.0],[-2.194376,-80.991113,11.0],[-2.194318,-80.991217,11.2],[-2.194253,-80.991336,11.6],[-2.194185,-80.991456,11.6],[-2.19412,-80.991567,11.8],[-2.194048,-80.991679,11.8],[-2.19397,-80.991794,11.8],[-2.193915,-80.991908,12.0],[-2.193847,-80.992024,12.0],[-2.193779,-80.992139,12.2],[-2.193721,-80.992246,12.4],[-2.193658,-80.992335,12.2],[-2.193591,-80.992428,12.6],[-2.193565,-80.992502,12.6],[-2.193527,-80.992558,13.0],[-2.193494,-80.992617,13.0],[-2.193461,-80.992672,12.6],[-2.193422,-80.992756,12.8],[-2.193372,-80.992854,13.0],[-2.193316,-80.992959,13.0],[-2.193266,-80.993063,13.4],[-2.193213,-80.993171,13.6],[-2.193165,-80.993281,13.6],[-2.19311,-80.993384,13.4],[-2.193049,-80.993495,13.8],[-2.193,-80.9936,13.8],[-2.192934,-80.993706,14.2],[-2.192869,-80.993812,14.2],[-2.192816,-80.99391,14.6],[-2.19276,-80.994005,14.6],[-2.192713,-80.994112,14.2],[-2.192654,-80.994211,14.2],[-2.192589,-80.994314,14.8],[-2.192539,-80.994412,15.0],[-2.192474,-80.994516,14.8],[-2.192412,-80.994614,14.6],[-2.192359,-80.994702,15.0],[-2.192306,-80.994801,15.2],[-2.192248,-80.994907,15.2],[-2.19219,-80.995013,15.8],[-2.192128,-80.995112,16.2],[-2.19207,-80.99522,16.2],[-2.192005,-80.995327,16.2],[-2.191951,-80.995426,16.6],[-2.191892,-80.995529,16.6],[-2.191838,-80.995641,16.6],[-2.191779,-80.995741,16.8],[-2.191716,-80.995839,17.2],[-2.191661,-80.995935,17.2],[-2.191612,-80.996032,17.4],[-2.191549,-80.996135,17.6],[-2.191485,-80.996236,17.6],[-2.191432,-80.996329,17.8],[-2.191379,-80.99644,18.2],[-2.191309,-80.996542,18.4],[-2.191254,-80.996646,18.4],[-2.191199,-80.99675,18.4],[-2.191125,-80.996854,18.6],[-2.191065,-80.996961,19.2],[-2.191015,-80.997066,19.4],[-2.190956,-80.997165,20.0],[-2.190897,-80.997266,20.4],[-2.190838,-80.997374,21.0],[-2.190769,-80.997487,21.2],[-2.190712,-80.99759,21.8],[-2.190641,-80.997696,22.4],[-2.190636,-80.997613,23.0],[-2.190701,-80.997496,22.8],[-2.190773,-80.997374,22.2],[-2.190841,-80.997265,21.4],[-2.190916,-80.997138,21.2],[-2.190984,-80.997012,20.6],[-2.191058,-80.996879,20.0],[-2.19114,-80.996754,19.6],[-2.19121,-80.996636,19.2],[-2.191289,-80.996501,18.8],[-2.191353,-80.996366,18.6],[-2.191439,-80.996228,18.2],[-2.191521,-80.996093,18.0],[-2.191586,-80.995966,17.8],[-2.191662,-80.995842,17.6],[-2.191728,-80.995717,17.2],[-2.191808,-80.99558,17.2],[-2.19188,-80.995448,17.2],[-2.191961,-80.99532,17.2],[-2.192042,-80.995195,16.8],[-2.192107,-80.99506,16.4],[-2.192184,-80.994925,16.2],[-2.192261,-80.994795,16.0],[-2.192341,-80.994663,15.8],[-2.192419,-80.994537,15.8],[-2.192492,-80.994417,15.8],[-2.192574,-80.99428,15.4],[-2.192636,-80.994154,15.2],[-2.192712,-80.994031,15.2],[-2.192787,-80.993916,15.2],[-2.192852,-80.993769,15.0],[-2.192935,-80.993634,15.0],[-2.192994,-80.993505,15.0],[-2.193056,-80.99338,14.8],[-2.193135,-80.993254,14.6],[-2.193191,-80.993128,14.4],[-2.193258,-80.993003,14.6],[-2.193334,-80.992884,14.4],[-2.193417,-80.992752,14.0],[-2.193489,-80.992619,13.8],[-2.193547,-80.992489,13.8],[-2.193616,-80.992365,13.4],[-2.193683,-80.992243,13.2],[-2.19376,-80.992125,13.0],[-2.193819,-80.992004,13.0],[-2.193897,-80.99188,13.0],[-2.193954,-80.991764,13.0],[-2.19403,-80.991655,12.8],[-2.194102,-80.991528,12.8],[-2.194167,-80.991416,12.6],[-2.194245,-80.99129,12.6],[-2.194309,-80.99117,12.6],[-2.194391,-80.99104,12.4],[-2.19446,-80.990916,12.4],[-2.194543,-80.990794,12.2],[-2.194596,-80.990666,12.2],[-2.194668,-80.990542,12.0],[-2.194742,-80.990415,12.0],[-2.194811,-80.990298,12.2],[-2.194888,-80.99017,12.2],[-2.194952,-80.990058,12.2],[-2.195024,-80.989924,12.0],[-2.195092,-80.989793,12.2],[-2.195163,-80.989675,12.0],[-2.195239,-80.989542,11.8],[-2.19531,-80.989427,12.0],[-2.195383,-80.989303,11.8],[-2.195438,-80.989183,11.8],[-2.195515,-80.989048,11.8],[-2.195591,-80.988924,11.6],[-2.195663,-80.988804,11.4],[-2.195739,-80.98867,11.2],[-2.195805,-80.988558,11.4],[-2.19588,-80.988434,11.2],[-2.195937,-80.988311,11.4],[-2.196015,-80.988184,11.4],[-2.196081,-80.988068,11.2],[-2.196157,-80.987941,11.0],[-2.196227,-80.987816,11.0],[-2.196307,-80.987685,11.0],[-2.196363,-80.987555,10.8],[-2.196433,-80.987436,10.8],[-2.196508,-80.987308,11.0],[-2.196569,-80.987186,10.8],[-2.196641,-80.987062,10.8],[-2.19672,-80.98694,10.4],[-2.196788,-80.986814,10.6],[-2.196862,-80.986686,10.6],[-2.196919,-80.98657,10.4],[-2.196999,-80.986429,10.6],[-2.197077,-80.986312,10.4],[-2.197149,-80.986183,10.4],[-2.197196,-80.986053,10.0],[-2.197239,-80.985912,10.0],[-2.197292,-80.985778,10.0],[-2.197341,-80.985641,9.8],[-2.197396,-80.985502,10.0],[-2.197454,-80.985375,10.0],[-2.19751,-80.985241,10.0],[-2.197552,-80.985105,10.0],[-2.197605,-80.984974,10.0],[-2.197661,-80.984839,10.2],[-2.197708,-80.98472,10.0],[-2.197773,-80.984583,10.0],[-2.197833,-80.984455,10.2],[-2.197901,-80.984323,10.2],[-2.197964,-80.984178,10.0],[-2.198028,-80.984033,10.2],[-2.198097,-80.983905,10.4],[-2.198182,-80.983794,10.4],[-2.198252,-80.983672,10.2],[-2.198305,-80.983556,10.4],[-2.198368,-80.983417,10.2],[-2.198435,-80.9833,10.4],[-2.198509,-80.983178,10.4],[-2.198578,-80.983036,10.4],[-2.198634,-80.982902,10.4],[-2.198692,-80.982773,10.4],[-2.198762,-80.982649,10.6],[-2.19882,-80.982517,10.8],[-2.198888,-80.982369,10.8],[-2.198955,-80.982254,11.0],[-2.199028,-80.982128,11.2],[-2.199083,-80.982011,11.6],[-2.199151,-80.981869,11.6],[-2.199225,-80.981742,11.8],[-2.199306,-80.981611,12.0],[-2.199377,-80.981479,12.0],[-2.199431,-80.981352,11.8],[-2.199506,-80.981221,12.2],[-2.199578,-80.981087,12.2],[-2.199658,-80.980963,12.0],[-2.199716,-80.980848,12.2],[-2.199784,-80.980704,12.2],[-2.199871,-80.980559,12.0],[-2.199937,-80.980428,12.2],[-2.200002,-80.980282,12.0],[-2.20007,-80.980125,11.8],[-2.200135,-80.980006,11.8],[-2.20021,-80.979876,11.8],[-2.200281,-80.979734,11.6],[-2.200346,-80.9796,11.8],[-2.200379,-80.979545,12.0]];
+
+    const KM_REFERENCES = [
+      "Km 1: Salida Av. Malecón (sector Base Aérea) rumbo NO hacia Chipipe",
+      "Km 2: Av. Malecón · Tramo Chipipe (aproximación al retorno norte)",
+      "Km 3: Retorno Norte (Escuela Superior Naval · ~km 2.45) y regreso por Malecón",
+      "Km 4: Av. Malecón · Sector Chipipe en sentido SE hacia salida",
+      "Km 5: Av. Malecón · Giro de 1.ª vuelta en punto de partida (~km 5.00)",
+      "Km 6: Inicio 2.ª vuelta por Av. Malecón rumbo NO hacia Chipipe",
+      "Km 7: Av. Malecón · Tramo Chipipe (ascenso progresivo hacia retorno norte)",
+      "Km 8: Retorno Norte 2.ª vuelta (~km 7.56) y descenso por Av. Malecón",
+      "Km 9: Av. Malecón · Sector Chipipe en sentido SE (recta final)",
+      "Km 10: Cierre final por Av. Malecón hasta Meta Oficial (Vuelta 2)"
+    ];
+
+    const HYDRATION_POINTS = [
+      {
+        title: "HIDRATACIÓN EN RUTA · NO INDICA",
+        place: "La organización no especifica puntos de abastecimiento en el recorrido oficial."
+      },
+      {
+        title: "RECOMENDACIÓN AUTONOMÍA · VUELTA 1 Y 2",
+        place: "Prehidratar antes de la salida y considerar soft-flask / gel propio según temperatura costera."
+      },
+      {
+        title: "REHIDRATACIÓN POST-META · KM 10.0",
+        place: "Recuperación de líquidos y electrolitos inmediatamente al cruzar la meta en Av. Malecón."
+      }
+    ];
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371.0;
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    const rawCumDist = [0];
+    for (let i = 1; i < GPX_RAW.length; i++) {
+      const d = haversineKm(GPX_RAW[i - 1][0], GPX_RAW[i - 1][1], GPX_RAW[i][0], GPX_RAW[i][1]);
+      rawCumDist.push(rawCumDist[i - 1] + d);
+    }
+    const rawTotalKm = rawCumDist[rawCumDist.length - 1] || 1;
+    const scaleFactor = TOTAL_DISTANCE_KM / rawTotalKm;
+
+    const scaledTrack = GPX_RAW.map((pt, idx) => ({
+      km: rawCumDist[idx] * scaleFactor,
+      lat: pt[0],
+      lon: pt[1],
+      ele: pt[2]
+    }));
+
+    const STEP_KM = 0.05;
+    const NUM_STEPS = Math.round(TOTAL_DISTANCE_KM / STEP_KM);
+    const trackSamples = [];
+
+    let ptr = 0;
+    for (let s = 0; s <= NUM_STEPS; s++) {
+      const targetKm = Math.min(TOTAL_DISTANCE_KM, +(s * STEP_KM).toFixed(4));
+      while (ptr < scaledTrack.length - 2 && scaledTrack[ptr + 1].km < targetKm) {
+        ptr++;
+      }
+      const p0 = scaledTrack[ptr];
+      const p1 = scaledTrack[ptr + 1] || p0;
+      const span = p1.km - p0.km;
+      const t = span > 1e-9 ? Math.max(0, Math.min(1, (targetKm - p0.km) / span)) : 0;
+      trackSamples.push({
+        km: targetKm,
+        lat: p0.lat + (p1.lat - p0.lat) * t,
+        lon: p0.lon + (p1.lon - p0.lon) * t,
+        ele: p0.ele + (p1.ele - p0.ele) * t
+      });
+    }
+
+    let totalGain = 0;
+    let minEle = Infinity;
+    let maxEle = -Infinity;
+    for (let i = 0; i < GPX_RAW.length; i++) {
+      const e = GPX_RAW[i][2];
+      if (e < minEle) minEle = e;
+      if (e > maxEle) maxEle = e;
+      if (i > 0) {
+        const diff = e - GPX_RAW[i - 1][2];
+        if (diff > 0) totalGain += diff;
+      }
+    }
+    document.getElementById('kpi-gain').textContent = `${Math.round(totalGain)} m`;
+    document.getElementById('kpi-elev-range').textContent = `Cotas: ${Math.round(minEle)} m – ${Math.round(maxEle)} m`;
+
+    function formatPace(secPerKm) {
+      const rounded = Math.round(secPerKm);
+      const m = Math.floor(rounded / 60);
+      const s = rounded % 60;
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    function formatHMS(totalSeconds) {
+      const sec = Math.max(0, Math.round(totalSeconds));
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    let state = {
+      basePaceSec: 300,
+      strategy: 'progressive',
+      scrubRatio: 0
+    };
+
+    const STRATEGY_INFO = {
+      progressive: {
+        summary: 'Estrategia Progresiva: Primera vuelta controlada (+3 % a +1 % sobre pace meta) para gestionar el giro norte y el calor costero; segunda vuelta en ritmo objetivo y cierre fuerte en los últimos 3 km (-2 % a -3 %).'
+      },
+      constant: {
+        summary: 'Estrategia Constante: Esfuerzo uniforme durante las dos vueltas en Av. Malecón, ajustando ligeramente ±2 s/km en los repuntes y descensos hacia el retorno norte.'
+      },
+      aggressive: {
+        summary: 'Estrategia Agresiva: Arranque vivo en los primeros 4 km (-2.5 % respecto al pace meta) aprovechando frescura inicial, sosteniendo el umbral en la segunda vuelta y resistiendo el tramo final.'
+      }
+    };
+
+    const kmSegments = [];
+    for (let k = 1; k <= 10; k++) {
+      const startKm = k - 1;
+      const endKm = k;
+      const segSamples = trackSamples.filter(pt => pt.km >= startKm - 1e-6 && pt.km <= endKm + 1e-6);
+      const eleStart = segSamples[0].ele;
+      const eleEnd = segSamples[segSamples.length - 1].ele;
+      let segGain = 0;
+      let segLoss = 0;
+      for (let i = 1; i < segSamples.length; i++) {
+        const d = segSamples[i].ele - segSamples[i - 1].ele;
+        if (d > 0) segGain += d;
+        else segLoss += Math.abs(d);
+      }
+      kmSegments.push({
+        km: k,
+        eleStart,
+        eleEnd,
+        netEle: eleEnd - eleStart,
+        gain: segGain,
+        loss: segLoss,
+        ref: KM_REFERENCES[k - 1] || `Km ${k}`
+      });
+    }
+
+    function computeSplits() {
+      const base = state.basePaceSec;
+      const rawWeights = kmSegments.map((seg, idx) => {
+        let stratFactor = 1.0;
+        if (state.strategy === 'progressive') {
+          const progCurve = [1.030, 1.022, 1.015, 1.008, 1.000, 0.995, 0.990, 0.982, 0.975, 0.968];
+          stratFactor = progCurve[idx];
+        } else if (state.strategy === 'aggressive') {
+          const aggCurve = [0.972, 0.976, 0.982, 0.988, 0.996, 1.004, 1.012, 1.018, 1.024, 1.028];
+          stratFactor = aggCurve[idx];
+        } else {
+          stratFactor = 1.0;
+        }
+        const gradeAdj = (seg.netEle / 10) * (1.2 / base);
+        return stratFactor + gradeAdj;
+      });
+
+      const meanWeight = rawWeights.reduce((a, b) => a + b, 0) / rawWeights.length;
+      let cumSec = 0;
+      return kmSegments.map((seg, idx) => {
+        const paceSec = base * (rawWeights[idx] / meanWeight);
+        cumSec += paceSec;
+        return {
+          ...seg,
+          paceSec,
+          cumSec
+        };
+      });
+    }
+
+    const eleSvg = document.getElementById('elevation-svg');
+    const eleGrid = document.getElementById('ele-grid');
+    const eleArea = document.getElementById('ele-area');
+    const eleLine = document.getElementById('ele-line');
+    const eleCursorLine = document.getElementById('ele-cursor-line');
+    const eleCursorDot = document.getElementById('ele-cursor-dot');
+    const eleXAxis = document.getElementById('ele-x-axis');
+
+    const ELE_PAD = { left: 36, right: 12, top: 14, bottom: 18 };
+    const ELE_W = 700 - ELE_PAD.left - ELE_PAD.right;
+    const ELE_H = 220 - ELE_PAD.top - ELE_PAD.bottom;
+    const plotMinEle = Math.floor(Math.min(0, minEle - 2));
+    const plotMaxEle = Math.ceil(maxEle + 4);
+
+    function eleToSvgCoords(sample) {
+      const x = ELE_PAD.left + (sample.km / TOTAL_DISTANCE_KM) * ELE_W;
+      const normY = (sample.ele - plotMinEle) / Math.max(1, plotMaxEle - plotMinEle);
+      const y = ELE_PAD.top + ELE_H - normY * ELE_H;
+      return { x, y };
+    }
+
+    function initElevationChart() {
+      const ticks = 4;
+      let gridHtml = '';
+      for (let i = 0; i <= ticks; i++) {
+        const val = plotMinEle + ((plotMaxEle - plotMinEle) * i) / ticks;
+        const y = ELE_PAD.top + ELE_H - (i / ticks) * ELE_H;
+        gridHtml += `<line x1="${ELE_PAD.left}" y1="${y.toFixed(1)}" x2="${700 - ELE_PAD.right}" y2="${y.toFixed(1)}" stroke="#e5e7eb" stroke-width="1" />`;
+        gridHtml += `<text x="${ELE_PAD.left - 6}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#6b7280" font-size="10" font-family="JetBrains Mono, monospace">${Math.round(val)}m</text>`;
+      }
+      eleGrid.innerHTML = gridHtml;
+
+      const pts = trackSamples.map(eleToSvgCoords);
+      const lineD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      const baseY = ELE_PAD.top + ELE_H;
+      const areaD = `${lineD} L${pts[pts.length - 1].x.toFixed(1)},${baseY} L${pts[0].x.toFixed(1)},${baseY} Z`;
+      eleLine.setAttribute('d', lineD);
+      eleArea.setAttribute('d', areaD);
+
+      eleXAxis.innerHTML = [0, 2, 4, 6, 8, 10]
+        .map(k => `<span>${k}.0 km</span>`)
+        .join('');
+    }
+
+    const mapSvg = document.getElementById('map-svg');
+    const mapBase = document.getElementById('map-route-base');
+    const mapDone = document.getElementById('map-route-done');
+    const mapCheckpoints = document.getElementById('map-checkpoints');
+    const mapRunnerDot = document.getElementById('map-runner-dot');
+
+    const meanLat = trackSamples.reduce((acc, p) => acc + p.lat, 0) / trackSamples.length;
+    const cosLat = Math.cos((meanLat * Math.PI) / 180);
+
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    const projRaw = trackSamples.map(p => {
+      const x = p.lon * cosLat;
+      const y = -p.lat;
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+      return { x, y };
+    });
+
+    const MAP_W = 360, MAP_H = 220, MAP_PAD = 22;
+    const spanX = Math.max(1e-7, maxX - minX);
+    const spanY = Math.max(1e-7, maxY - minY);
+    const mapScale = Math.min((MAP_W - 2 * MAP_PAD) / spanX, (MAP_H - 2 * MAP_PAD) / spanY);
+    const offsetX = (MAP_W - spanX * mapScale) / 2;
+    const offsetY = (MAP_H - spanY * mapScale) / 2;
+
+    const mapPoints = projRaw.map(p => ({
+      x: offsetX + (p.x - minX) * mapScale,
+      y: offsetY + (p.y - minY) * mapScale
+    }));
+
+    function initMapChart() {
+      const polyStr = mapPoints.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      mapBase.setAttribute('points', polyStr);
+
+      const startPt = mapPoints[0];
+      const turnIdx = Math.round((2.45 / TOTAL_DISTANCE_KM) * (mapPoints.length - 1));
+      const turnPt = mapPoints[turnIdx];
+
+      mapCheckpoints.innerHTML = `
+        <circle cx="${startPt.x.toFixed(1)}" cy="${startPt.y.toFixed(1)}" r="5.5" fill="#059669" stroke="#ffffff" stroke-width="1.5" />
+        <text x="${(startPt.x + 8).toFixed(1)}" y="${(startPt.y - 6).toFixed(1)}" fill="#111111" font-size="9" font-weight="700" font-family="Inter, sans-serif">Salida / Meta (Km 0 / 5 / 10)</text>
+        <circle cx="${turnPt.x.toFixed(1)}" cy="${turnPt.y.toFixed(1)}" r="4.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.5" />
+        <text x="${(turnPt.x + 8).toFixed(1)}" y="${(turnPt.y + 4).toFixed(1)}" fill="#0284c7" font-size="9" font-weight="700" font-family="Inter, sans-serif">Retorno Chipipe (~2.45 / 7.56 km)</text>
+      `;
+    }
+
+    function renderFuelCards(totalSec) {
+      const totalMin = totalSec / 60;
+      const badge = document.getElementById('fuel-duration-badge');
+      const m = Math.floor(totalMin);
+      const s = Math.round(totalSec % 60);
+      badge.textContent = `10K Est.: ${m}m ${String(s).padStart(2, '0')}s`;
+
+      const runPhase = totalMin <= 45
+        ? {
+            tag: 'FASE 4 · ATLETISMO 10 KM (≤ 45 MIN)',
+            badge: 'T2 + Vuelta 1',
+            accent: 'text-solca-magenta',
+            border: 'border-pink-200 bg-pink-50/40',
+            title: '1 Gel Energético (25–30 g CHO) + Cafeína (75–100 mg)',
+            bullets: [
+              'Toma 1 gel al salir de T2 o al iniciar la 1.ª vuelta en Av. Malecón para activar el cierre.',
+              'Sin puestos de hidratación oficiales declarados: aprovecha sorbos ligeros propios si hace calor húmedo.'
+            ]
+          }
+        : {
+            tag: 'FASE 4 · ATLETISMO 10 KM (> 45 MIN)',
+            badge: 'T2 + Giro Km 5.0',
+            accent: 'text-solca-magenta',
+            border: 'border-pink-200 bg-pink-50/40',
+            title: '2 Geles (50–60 g CHO totales) + Cafeína estratégica',
+            bullets: [
+              'Gel 1 en T2 o km 1.5 (25–30 g CHO) + Gel 2 en el giro de 1.ª vuelta (~km 5.0) con cafeína (75–100 mg).',
+              'Al no haber hidratación confirmada en ruta, considera portar un soft-flask de 250 ml con electrolitos.'
+            ]
+          };
+
+      const phases = [
+        {
+          tag: 'FASE 1 · PRE-COMPETENCIA (-90 A -15 MIN)',
+          badge: 'Carga Base',
+          accent: 'text-solca-indigo',
+          border: 'border-indigo-200 bg-indigo-50/40',
+          title: '500 ml Agua + Electrolitos + 1 Gel Pre-Largada',
+          bullets: [
+            'De -90 a -30 min: beber 400–500 ml de bebida isotónica o agua con sodio (400–500 mg Na+) de forma fraccionada.',
+            'A -15 min de la largada: 1 gel energético (25–30 g CHO) + 150 ml de agua para iniciar con glucemia estable.'
+          ]
+        },
+        {
+          tag: 'FASE 2 · NATACIÓN 1,500 M Y TRANSICIÓN T1',
+          badge: 'Post-Agua',
+          accent: 'text-solca-cyan',
+          border: 'border-sky-200 bg-sky-50/40',
+          title: 'Enjuague Bucal + 150–200 ml Hidratación en T1',
+          bullets: [
+            'Durante los 1,500 m en mar abierto no hay ingesta; evita tragar agua salada para proteger el estómago.',
+            'En T1 (salida del agua): 2–3 sorbos de agua fresca (150–200 ml) para limpiar la boca y estabilizar pulso antes de subir a la bici.'
+          ]
+        },
+        {
+          tag: 'FASE 3 · CICLISMO 40 KM (VENTANA PRINCIPAL)',
+          badge: '60–80 g CHO/h',
+          accent: 'text-solca-emerald',
+          border: 'border-emerald-200 bg-emerald-50/40',
+          title: '2 a 3 Geles (60–80 g CHO/h) + 750–1,000 ml Líquidos',
+          bullets: [
+            'Principal ventana digestiva del triatlón: ingerir 1 gel cada 20–25 min (km 8, km 20 y km 32) hasta completar 60–80 g CHO/h.',
+            'Hidratación en caramañolas: 750 a 1,000 ml con electrolitos (500–700 mg Na+/L) en sorbos cada 10–12 min, dejando el estómago liviano antes de T2.'
+          ]
+        },
+        runPhase
+      ];
+
+      document.getElementById('fuel-cards').innerHTML = phases.map(p => `
+        <div class="border ${p.border} rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider ${p.accent}">${p.tag}</span>
+              <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-white border border-ron-border text-ron-charcoal shrink-0">${p.badge}</span>
+            </div>
+            <div class="text-sm font-extrabold text-ron-black mt-1.5">${p.title}</div>
+            <ul class="mt-2 space-y-1.5 text-xs text-ron-charcoal leading-relaxed list-disc pl-4">
+              ${p.bullets.map(b => `<li>${b}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderHydrationCards() {
+      document.getElementById('hydration-cards').innerHTML = HYDRATION_POINTS.map(hp => `
+        <div class="border border-emerald-200 bg-emerald-50/50 rounded-xl p-3">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-solca-emerald">${hp.title}</div>
+          <div class="text-xs font-medium text-ron-charcoal mt-1 leading-snug">${hp.place}</div>
+        </div>
+      `).join('');
+    }
+
+    let currentSplits = [];
+
+    function updatePositionUI() {
+      const idx = Math.min(
+        trackSamples.length - 1,
+        Math.max(0, Math.round(state.scrubRatio * (trackSamples.length - 1)))
+      );
+      const sample = trackSamples[idx];
+      const kmVal = sample.km;
+
+      const splitIdx = Math.min(9, Math.max(0, Math.floor(kmVal >= 10 ? 9 : kmVal)));
+      const activeSplit = currentSplits[splitIdx];
+      const prevCumSec = splitIdx > 0 ? currentSplits[splitIdx - 1].cumSec : 0;
+      const fracInKm = Math.max(0, Math.min(1, kmVal - splitIdx));
+      const elapsedSec = prevCumSec + fracInKm * activeSplit.paceSec;
+
+      document.getElementById('pt-km').textContent = `KM ${kmVal.toFixed(2)}`;
+      document.getElementById('pt-ele').textContent = `${Math.round(sample.ele)} m`;
+      document.getElementById('pt-pace').textContent = `${formatPace(activeSplit.paceSec)} /km`;
+      document.getElementById('pt-time').textContent = formatHMS(elapsedSec);
+      document.getElementById('pt-sector-label').textContent = activeSplit.ref;
+
+      const elePt = eleToSvgCoords(sample);
+      eleCursorLine.setAttribute('x1', elePt.x.toFixed(1));
+      eleCursorLine.setAttribute('x2', elePt.x.toFixed(1));
+      eleCursorLine.setAttribute('y1', ELE_PAD.top);
+      eleCursorLine.setAttribute('y2', ELE_PAD.top + ELE_H);
+      eleCursorDot.setAttribute('cx', elePt.x.toFixed(1));
+      eleCursorDot.setAttribute('cy', elePt.y.toFixed(1));
+
+      const mPt = mapPoints[idx];
+      mapRunnerDot.setAttribute('cx', mPt.x.toFixed(1));
+      mapRunnerDot.setAttribute('cy', mPt.y.toFixed(1));
+      const donePts = mapPoints.slice(0, idx + 1).map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      mapDone.setAttribute('points', donePts);
+    }
+
+    function updateAll() {
+      currentSplits = computeSplits();
+      const totalSec = currentSplits[currentSplits.length - 1].cumSec;
+
+      document.getElementById('pace-display').textContent = formatPace(state.basePaceSec);
+      document.getElementById('total-time-display').textContent = formatHMS(totalSec);
+      document.getElementById('strategy-summary').textContent = STRATEGY_INFO[state.strategy].summary;
+
+      document.querySelectorAll('.strategy-btn').forEach(btn => {
+        const isSelected = btn.dataset.strategy === state.strategy;
+        btn.className = isSelected
+          ? 'strategy-btn text-left p-3 rounded-xl border-2 border-ron-black bg-ron-soft transition cursor-pointer'
+          : 'strategy-btn text-left p-3 rounded-xl border border-ron-border bg-white hover:bg-ron-soft/60 transition cursor-pointer';
+      });
+
+      renderFuelCards(totalSec);
+
+      const tbody = document.getElementById('splits-tbody');
+      tbody.innerHTML = currentSplits.map(sp => {
+        const netSign = sp.netEle >= 0 ? '+' : '';
+        const netColor = sp.netEle > 2 ? 'text-solca-magenta' : sp.netEle < -2 ? 'text-solca-emerald' : 'text-ron-gray';
+        return `
+          <tr data-km="${sp.km}" class="split-row hover:bg-ron-soft cursor-pointer transition">
+            <td class="py-3 px-4 font-extrabold text-ron-black">Km ${sp.km}</td>
+            <td class="py-3 px-4 text-xs sm:text-sm text-ron-charcoal">${sp.ref}</td>
+            <td class="py-3 px-4 font-mono text-xs ${netColor} font-semibold">${netSign}${Math.round(sp.netEle)} m <span class="text-ron-gray font-normal">(+${Math.round(sp.gain)}/-${Math.round(sp.loss)})</span></td>
+            <td class="py-3 px-4 font-mono font-bold text-solca-indigo">${formatPace(sp.paceSec)} /km</td>
+            <td class="py-3 px-4 font-mono font-bold text-ron-black">${formatHMS(sp.cumSec)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.split-row').forEach(row => {
+        row.addEventListener('click', () => {
+          const kmTarget = parseFloat(row.dataset.km);
+          state.scrubRatio = Math.min(1, Math.max(0, kmTarget / TOTAL_DISTANCE_KM));
+          document.getElementById('track-scrub-slider').value = Math.round(state.scrubRatio * 1000);
+          updatePositionUI();
+        });
+      });
+
+      updatePositionUI();
+    }
+
+    document.getElementById('pace-slider').addEventListener('input', (e) => {
+      state.basePaceSec = parseInt(e.target.value, 10);
+      updateAll();
+    });
+
+    document.querySelectorAll('.strategy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.strategy = btn.dataset.strategy;
+        updateAll();
+      });
+    });
+
+    const scrubSlider = document.getElementById('track-scrub-slider');
+    scrubSlider.addEventListener('input', (e) => {
+      state.scrubRatio = parseInt(e.target.value, 10) / 1000;
+      updatePositionUI();
+    });
+
+    let isDraggingEle = false;
+    function scrubFromEleEvent(clientX) {
+      const rect = eleSvg.getBoundingClientRect();
+      const svgX = ((clientX - rect.left) / rect.width) * 700;
+      const ratio = (svgX - ELE_PAD.left) / ELE_W;
+      state.scrubRatio = Math.min(1, Math.max(0, ratio));
+      scrubSlider.value = Math.round(state.scrubRatio * 1000);
+      updatePositionUI();
+    }
+
+    eleSvg.addEventListener('pointerdown', (e) => {
+      isDraggingEle = true;
+      eleSvg.setPointerCapture(e.pointerId);
+      scrubFromEleEvent(e.clientX);
+    });
+    eleSvg.addEventListener('pointermove', (e) => {
+      if (isDraggingEle) scrubFromEleEvent(e.clientX);
+    });
+    eleSvg.addEventListener('pointerup', () => { isDraggingEle = false; });
+    eleSvg.addEventListener('pointercancel', () => { isDraggingEle = false; });
+
+    initElevationChart();
+    initMapChart();
+    renderHydrationCards();
+    updateAll();
+  </script>
+</body>
+</html>
